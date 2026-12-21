@@ -160,23 +160,17 @@ export function HeroSection({
 
   return (
     <section className="relative overflow-hidden bg-white pb-40 sm:pb-52 lg:min-h-[960px] lg:pb-64">
-      {/* Ambient Radial Blur Orbs matching Figma 402:4264 */}
+      {/* Subtle Architectural Grid & Crosshairs (Figma 460:4317) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        {/* Left warm peach orb */}
-        <div
-          className="absolute -left-[220px] -top-[72px] h-[604px] w-[640px] rounded-full blur-[22px]"
-          style={{
-            background:
-              'radial-gradient(ellipse at center, rgba(255,217,194,1) 0%, rgba(255,217,194,0) 62%)',
-          }}
+        <img
+          src="/assets/hero-grid-lines.svg"
+          alt=""
+          className="absolute left-1/2 top-[247px] h-[645.4px] w-[1419.88px] max-w-none -translate-x-1/2"
         />
-        {/* Right soft sage green orb */}
-        <div
-          className="absolute -right-[138px] top-[144px] h-[460px] w-[460px] rounded-full blur-[18px]"
-          style={{
-            background:
-              'radial-gradient(circle at center, rgba(207,231,214,1) 0%, rgba(207,231,214,0) 62%)',
-          }}
+        <img
+          src="/assets/hero-grid-crosses.svg"
+          alt=""
+          className="absolute left-1/2 top-[237px] h-[664.76px] w-[1439.24px] max-w-none -translate-x-1/2"
         />
       </div>
 
