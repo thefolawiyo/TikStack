@@ -7,17 +7,29 @@ export function FaqsSection() {
   return (
     <section id="faqs" className="bg-white py-20">
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-start gap-12 px-6 lg:grid-cols-2 lg:gap-6 lg:px-[120px]">
-        {/* Left Header */}
-        <div className="max-w-[588px]">
-          <h2 className="font-display text-[34px] font-bold leading-[1.12] tracking-[-0.03em] text-[#2e2e2e] sm:text-[48px] sm:leading-[1.08] sm:tracking-[-0.035em]">
-            <span className="block">Good questions,</span>
-            <span className="block">
-              <span className="text-[#ff5200]">straight</span> answers.
-            </span>
-          </h2>
-          <p className="mt-4 text-[16px] leading-[24px] text-[#807e7e]">
-            Can&apos;t find what you&apos;re looking for? Our team replies to every email within the
-            hour on working days.
+        {/* Left Header + Support Link (Figma 97:755 / 430:4711) */}
+        <div className="flex max-w-[540px] flex-col justify-between gap-8 lg:min-h-[504px]">
+          <div>
+            <h2 className="font-display text-[34px] font-bold leading-[1.12] tracking-[-0.03em] text-[#2e2e2e] sm:text-[48px] sm:leading-[56px] sm:tracking-[-0.035em]">
+              <span className="block">Good questions,</span>
+              <span className="block">
+                <span className="text-[#ff5200]">straight</span> answers.
+              </span>
+            </h2>
+            <p className="mt-4 text-[16px] leading-[24px] text-[#807e7e]">
+              Can&apos;t find what you&apos;re looking for? Our team replies to every email within
+              the hour on working days.
+            </p>
+          </div>
+
+          <p className="text-[16px] leading-[24px] text-[#807e7e]">
+            Still have questions? Contact our{' '}
+            <a
+              href="mailto:support@jambo.events"
+              className="font-medium text-[#ff5200] transition-opacity hover:underline"
+            >
+              Support team
+            </a>
           </p>
         </div>
 

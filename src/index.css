@@ -173,8 +173,7 @@
     box-shadow:
       inset 1px 1px 0.25px 0 rgba(255, 255, 255, 0.18),
       inset -1px 1px 0.25px 0 rgba(255, 255, 255, 0.18),
-      0 0 0 0.5px #f06312,
-      0 8px 20px -6px rgba(240, 99, 18, 0.38);
+      0 0 0 0.5px #f06312;
   }
 
   .btn-jambo-primary:hover > span:first-of-type,
@@ -224,6 +223,111 @@
 
 .animate-float-slow {
   animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* Redesigned Hero (Figma 402:4263): seamless moving waves & floating cards */
+@keyframes heroWaveDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes heroWaveDriftReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroCardFloatTicket {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-5deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(-3.6deg);
+  }
+}
+
+@keyframes heroCardFloatSold {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(4px, -8px, 0) rotate(-2.5deg);
+  }
+}
+
+@keyframes heroCardFloatVerify {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(-4px, -9px, 0) rotate(5.4deg);
+  }
+}
+
+@keyframes heroCardFloatBooked {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(2deg);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0) rotate(0.8deg);
+  }
+}
+
+@keyframes heroCardFadeIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-hero-wave-1 {
+  animation: heroWaveDrift 20s linear infinite;
+  will-change: transform;
+}
+
+.animate-hero-wave-2 {
+  animation: heroWaveDriftReverse 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-hero-wave-3 {
+  animation: heroWaveDrift 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-hero-card-ticket {
+  animation: heroCardFloatTicket 6.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-hero-card-sold {
+  animation: heroCardFloatSold 7.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-hero-card-verify {
+  animation: heroCardFloatVerify 8.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-hero-card-booked {
+  animation: heroCardFloatBooked 7.1s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-hero-card-enter {
+  animation: heroCardFadeIn 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Marquee animation for testimonials */
@@ -335,13 +439,61 @@
   background-size: 3px 3px;
 }
 
+@keyframes uploadShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes uploadCheckPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-upload-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  animation: uploadShimmer 0.9s ease-in-out infinite;
+}
+
+.animate-upload-check {
+  animation: uploadCheckPop 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-about-marquee,
   .animate-about-filmstrip,
   .animate-hero-breathe,
   .animate-letterbox-top,
   .animate-letterbox-bottom,
-  .animate-cookie-enter {
+  .animate-cookie-enter,
+  .animate-hero-wave-1,
+  .animate-hero-wave-2,
+  .animate-hero-wave-3,
+  .animate-hero-card-ticket,
+  .animate-hero-card-sold,
+  .animate-hero-card-verify,
+  .animate-hero-card-booked,
+  .animate-hero-card-enter,
+  .animate-upload-shimmer,
+  .animate-upload-check {
     animation: none !important;
   }
 

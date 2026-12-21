@@ -45,24 +45,26 @@ export function StepsSection() {
           </div>
         </div>
 
-        {/* 3 Step Cards */}
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {steps.map((step) => (
-            <div
-              key={`${audience}-${step.number}`}
-              className="flex min-h-[222px] flex-col justify-between rounded-[24px] border-[0.5px] border-[#e7e5e5] bg-white p-6"
-            >
-              <span className="font-display text-[48px] font-semibold leading-[56px] tracking-[-0.48px] text-[#ff5200]">
-                {step.number}
-              </span>
-              <div className="mt-6 flex flex-col gap-2">
-                <h3 className="font-display text-[20px] font-semibold leading-[28px] tracking-[-0.02em] text-[#2e2e2e]">
-                  {step.title}
-                </h3>
-                <p className="text-[16px] leading-[24px] text-[#807e7e]">{step.description}</p>
+        {/* Connected 3-Step Bordered Grid (Figma 428:4335 / 436:5188) */}
+        <div className="mt-10 overflow-hidden rounded-[24px] border-[0.5px] border-[#e7e5e5] bg-white">
+          <div className="grid grid-cols-1 divide-y divide-[#e7e5e5] md:grid-cols-3 md:divide-x md:divide-y-0">
+            {steps.map((step) => (
+              <div
+                key={`${audience}-${step.number}`}
+                className="flex min-h-[214px] flex-col justify-between bg-white p-6 transition-colors duration-200 hover:bg-[#fff2eb]"
+              >
+                <span className="font-serif-brand text-[64px] font-normal leading-[72px] tracking-[-0.02em] text-[#ff5200]">
+                  {step.number}
+                </span>
+                <div className="mt-6 flex flex-col gap-2">
+                  <h3 className="font-display text-[20px] font-semibold leading-[28px] tracking-[-0.015em] text-[#2e2e2e]">
+                    {step.title}
+                  </h3>
+                  <p className="text-[14px] leading-[20px] text-[#807e7e]">{step.description}</p>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

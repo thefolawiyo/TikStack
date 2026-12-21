@@ -359,7 +359,7 @@ export function AboutPage({
           <div
             key={frame.src + i}
             aria-hidden="true"
-            className={`pointer-events-none absolute z-[2] w-[220px] overflow-hidden rounded-2xl border border-white/15 bg-[#232222]/90 shadow-2xl xl:w-[250px] ${frame.posClass}`}
+            className={`pointer-events-none absolute z-[2] w-[220px] overflow-hidden rounded-2xl border border-white/15 bg-[#232222]/90 xl:w-[250px] ${frame.posClass}`}
             style={{
               opacity: Math.max(0.18, 0.52 - heroScroll * 0.35),
             }}
@@ -561,7 +561,7 @@ export function AboutPage({
             {ORIGIN_CARDS.map((card, idx) => (
               <figure
                 key={card.timecode}
-                className="group relative overflow-hidden rounded-[24px] border border-[#e7e5e5] bg-[#181717] shadow-[0_18px_40px_-20px_rgba(0,0,0,0.28)] transition-all duration-500 ease-out hover:rotate-0 hover:-translate-y-1.5 hover:shadow-[0_26px_54px_-18px_rgba(255,82,0,0.25)]"
+                className="group relative overflow-hidden rounded-[24px] border border-[#e7e5e5] bg-[#181717] transition-all duration-500 ease-out hover:rotate-0 hover:-translate-y-1.5"
                 style={{
                   transform: originReveal.inView
                     ? `rotate(${card.tilt}deg)`
@@ -757,7 +757,7 @@ export function AboutPage({
             {[...FILMSTRIP_FRAMES, ...FILMSTRIP_FRAMES].map((frame, idx) => (
               <figure
                 key={`${frame.code}-${idx}`}
-                className="group w-[300px] shrink-0 overflow-hidden rounded-[20px] border border-[#2e2e2e]/15 bg-[#1b1a1a] text-white shadow-md transition-transform duration-300 hover:-translate-y-2 sm:w-[370px]"
+                className="group w-[300px] shrink-0 overflow-hidden rounded-[20px] border border-[#2e2e2e]/15 bg-[#1b1a1a] text-white transition-transform duration-300 hover:-translate-y-2 sm:w-[370px]"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <img
@@ -800,13 +800,13 @@ export function AboutPage({
             {COFOUNDERS.map((person, idx) => (
               <article
                 key={person.name}
-                className="group rounded-[26px] border border-[#e7e5e5] bg-white p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#d4d2d2] hover:shadow-[0_20px_40px_-24px_rgba(0,0,0,0.18)]"
+                className="group rounded-[26px] border border-[#e7e5e5] bg-white p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#d4d2d2]"
                 style={{
                   opacity: peopleReveal.inView ? 1 : 0,
                   transform: peopleReveal.inView
                     ? 'translate3d(0, 0, 0)'
                     : 'translate3d(0, 26px, 0)',
-                  transition: `opacity 650ms cubic-bezier(0.22,1,0.36,1) ${idx * 100}ms, transform 650ms cubic-bezier(0.22,1,0.36,1) ${idx * 100}ms, box-shadow 250ms ease, border-color 250ms ease`,
+                  transition: `opacity 650ms cubic-bezier(0.22,1,0.36,1) ${idx * 100}ms, transform 650ms cubic-bezier(0.22,1,0.36,1) ${idx * 100}ms, border-color 250ms ease`,
                 }}
               >
                 {/* Pastel avatar tile with radial white highlight */}

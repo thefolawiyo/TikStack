@@ -2,15 +2,19 @@ import { useEffect, useState } from 'react';
 import { HeroSection } from './components/HeroSection';
 import { FeaturedEventsSection } from './components/FeaturedEventsSection';
 import { StepsSection } from './components/StepsSection';
+import { BuiltInNaijaBanner } from './components/BuiltInNaijaBanner';
 import { BuiltInNaijaSection } from './components/BuiltInNaijaSection';
 import { ProducersSection } from './components/ProducersSection';
 import { ToolkitBentoSection } from './components/ToolkitBentoSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { FaqsSection } from './components/FaqsSection';
+import { PreFooterCtaSection } from './components/PreFooterCtaSection';
 import { FooterSection } from './components/FooterSection';
 import { ExploreEventsPage } from './components/ExploreEventsPage';
 import { EventDetailsPage } from './components/EventDetailsPage';
-import { SelectAccountTypePage } from './components/SelectAccountTypePage';
+import { SelectAccountTypePage, type AccountTypeId } from './components/SelectAccountTypePage';
+import { CompanyOnboardingFlow } from './components/organizer/CompanyOnboardingFlow';
+import type { AgencyOnboardingStep } from './types/organizerOnboarding';
 import { AboutPage } from './components/AboutPage';
 import { CookiePolicyPage } from './components/CookiePolicyPage';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
@@ -23,7 +27,31 @@ import {
   type EventItem,
 } from './data/jamboData';
 
-type PageRoute = 'home' | 'explore' | 'event-details' | 'get-started' | 'about' | 'cookie-policy';
+type PageRoute =
+  | 'home'
+  | 'explore'
+  | 'event-details'
+  | 'get-started'
+  | 'agency-onboarding'
+  | 'about'
+  | 'cookie-policy';
+
+const AGENCY_STEP_HASHES: Record<AgencyOnboardingStep, string> = {
+  account: '#/onboarding/agency/account',
+  events: '#/onboarding/agency/events',
+  'verify-email': '#/onboarding/agency/verify-email',
+  'verify-company': '#/onboarding/agency/verify-company',
+  submitted: '#/onboarding/agency/submitted',
+};
+
+function parseAgencyStepFromHash(hash: string): AgencyOnboardingStep | null {
+  for (const [step, stepHash] of Object.entries(AGENCY_STEP_HASHES) as Array<
+    [AgencyOnboardingStep, string]
+  >) {
+    if (hash === stepHash) return step;
+  }
+  return null;
+}
 
 const ALL_CATALOG_EVENTS: EventItem[] = [...SPOTLIGHT_EVENTS, ...EXPLORE_ALL_EVENTS];
 
@@ -31,31 +59,40 @@ function findEventById(id: string): EventItem | null {
   return ALL_CATALOG_EVENTS.find((e) => e.id === id) ?? null;
 }
 
-function getInitialRoute(): { page: PageRoute; event: EventItem | null } {
+function getInitialRoute(): {
+  page: PageRoute;
+  event: EventItem | null;
+  agencyStep: AgencyOnboardingStep;
+} {
   const hash = window.location.hash;
+  const agencyStep = parseAgencyStepFromHash(hash);
+  if (agencyStep) {
+    return { page: 'agency-onboarding', event: null, agencyStep };
+  }
   if (hash === '#/get-started') {
-    return { page: 'get-started', event: null };
+    return { page: 'get-started', event: null, agencyStep: 'account' };
   }
   if (hash === '#/about') {
-    return { page: 'about', event: null };
+    return { page: 'about', event: null, agencyStep: 'account' };
   }
   if (hash === '#/cookie-policy') {
-    return { page: 'cookie-policy', event: null };
+    return { page: 'cookie-policy', event: null, agencyStep: 'account' };
   }
   if (hash.startsWith('#/event/')) {
     const id = hash.slice('#/event/'.length);
     const found = findEventById(id);
-    if (found) return { page: 'event-details', event: found };
+    if (found) return { page: 'event-details', event: found, agencyStep: 'account' };
   }
   if (hash === '#/explore') {
-    return { page: 'explore', event: null };
+    return { page: 'explore', event: null, agencyStep: 'account' };
   }
-  return { page: 'home', event: null };
+  return { page: 'home', event: null, agencyStep: 'account' };
 }
 
 export default function App() {
   const initial = getInitialRoute();
   const [page, setPage] = useState<PageRoute>(initial.page);
+  const [agencyStep, setAgencyStep] = useState<AgencyOnboardingStep>(initial.agencyStep);
   const [previousPage, setPreviousPage] = useState<
     'home' | 'explore' | 'event-details' | 'about' | 'cookie-policy'
   >('home');
@@ -75,6 +112,9 @@ export default function App() {
       setTicketModalEvent(null);
       setActionModal(null);
       setPage(next.page);
+      if (next.page === 'agency-onboarding') {
+        setAgencyStep(next.agencyStep);
+      }
       if (next.event) {
         setActiveEvent(next.event);
         setActiveDetailsVariant(next.event.detailsVariant ?? getRandomEventDetailsVariant());
@@ -116,7 +156,7 @@ export default function App() {
   };
 
   const navigateToCookiePolicy = () => {
-    if (page !== 'cookie-policy' && page !== 'get-started') {
+    if (page !== 'cookie-policy' && page !== 'get-started' && page !== 'agency-onboarding') {
       setPreviousPage(page);
     }
     if (window.location.hash !== '#/cookie-policy') {
@@ -127,7 +167,7 @@ export default function App() {
   };
 
   const navigateToGetStarted = () => {
-    if (page !== 'get-started') {
+    if (page !== 'get-started' && page !== 'agency-onboarding') {
       setPreviousPage(page);
     }
     if (window.location.hash !== '#/get-started') {
@@ -135,6 +175,22 @@ export default function App() {
     }
     setPage('get-started');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateToAgencyStep = (step: AgencyOnboardingStep) => {
+    const targetHash = AGENCY_STEP_HASHES[step];
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    }
+    setAgencyStep(step);
+    setPage('agency-onboarding');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectAccountTypeContinue = (accountType: AccountTypeId) => {
+    if (accountType === 'company-agency') {
+      navigateToAgencyStep('account');
+    }
   };
 
   const openEventDetails = (evt: EventItem) => {
@@ -177,10 +233,18 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-white text-[#2e2e2e]">
-      {page === 'get-started' ? (
+      {page === 'agency-onboarding' ? (
+        <CompanyOnboardingFlow
+          step={agencyStep}
+          onNavigateStep={navigateToAgencyStep}
+          onExitToAccountType={navigateToGetStarted}
+          onComplete={() => navigateToHome()}
+        />
+      ) : page === 'get-started' ? (
         <SelectAccountTypePage
           onBack={handleBackFromGetStarted}
           onSignIn={() => setActionModal('signin')}
+          onContinue={handleSelectAccountTypeContinue}
         />
       ) : page === 'cookie-policy' ? (
         <CookiePolicyPage
@@ -249,17 +313,24 @@ export default function App() {
               onBrowseAllEvents={navigateToExplore}
             />
 
+            <ToolkitBentoSection />
+
             <StepsSection />
+
+            <BuiltInNaijaBanner />
 
             <BuiltInNaijaSection />
 
             <ProducersSection onOpenCreateModal={navigateToGetStarted} />
 
-            <ToolkitBentoSection />
-
             <TestimonialsSection />
 
             <FaqsSection />
+
+            <PreFooterCtaSection
+              onOpenCreateModal={navigateToGetStarted}
+              onNavigateExplore={navigateToExplore}
+            />
           </main>
 
           <FooterSection onNavigateAbout={navigateToAbout} />

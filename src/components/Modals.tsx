@@ -29,7 +29,7 @@ export function TicketModal({ event, onClose }: TicketModalProps) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md overflow-hidden rounded-[24px] border border-[#e7e5e5] bg-white shadow-2xl"
+        className="w-full max-w-md overflow-hidden rounded-[24px] border border-[#e7e5e5] bg-white"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="relative h-40 w-full bg-[#f4f3f3]">
@@ -38,7 +38,7 @@ export function TicketModal({ event, onClose }: TicketModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="absolute right-3 top-3 flex size-11 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[20px] text-[#2e2e2e] shadow hover:bg-white"
+            className="absolute right-3 top-3 flex size-11 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[20px] text-[#2e2e2e] hover:bg-white"
           >
             ×
           </button>
@@ -155,7 +155,7 @@ export function ActionModal({ mode, onClose }: ActionModalProps) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-[24px] border border-[#e7e5e5] bg-white p-6 shadow-2xl"
+        className="w-full max-w-md rounded-[24px] border border-[#e7e5e5] bg-white p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">

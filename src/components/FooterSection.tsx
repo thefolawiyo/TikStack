@@ -88,7 +88,7 @@ export function FooterSection({ onNavigateAbout }: FooterSectionProps = {}) {
     <div ref={wrapperRef} className="relative z-20 -mt-8 bg-[#2e2e2e]">
       <footer
         id="footer"
-        className="relative overflow-hidden bg-[#2e2e2e] text-white shadow-[0_-24px_60px_-12px_rgba(0,0,0,0.22)]"
+        className="relative overflow-hidden bg-[#2e2e2e] text-white"
       >
         {/* Giant "Jambo" Watermark SVG with independent depth parallax (Figma 70:713) */}
         <div
@@ -119,7 +119,7 @@ export function FooterSection({ onNavigateAbout }: FooterSectionProps = {}) {
           {/* Email Subscription Form */}
           <form
             onSubmit={handleSubscribe}
-            className={`flex h-[60px] w-full items-center justify-between rounded-[16px] border-[0.5px] border-[#e7e5e5] bg-white pl-6 pr-[7px] shadow-[0px_8px_24px_0px_rgba(46,46,46,0.1)] transition-all duration-700 ease-out ${
+            className={`flex h-[60px] w-full items-center justify-between rounded-[16px] border-[0.5px] border-[#e7e5e5] bg-white pl-6 pr-[7px] transition-all duration-700 ease-out ${
               inView ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
             }`}
             style={{ transitionDelay: '150ms' }}

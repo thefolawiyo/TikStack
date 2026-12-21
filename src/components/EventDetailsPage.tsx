@@ -62,7 +62,7 @@ function TicketTiersCard({
   );
 
   return (
-    <div className="rounded-[24px] border-[0.5px] border-[#e7e5e5] bg-white p-6 shadow-[0px_8px_30px_-16px_rgba(46,46,46,0.08)] lg:sticky lg:top-24">
+    <div className="rounded-[24px] border-[0.5px] border-[#e7e5e5] bg-white p-6 lg:sticky lg:top-24">
       <h2 className="font-display text-[22px] font-bold leading-[30px] tracking-[-0.02em] text-[#2e2e2e]">
         Tickets
       </h2>
@@ -532,7 +532,7 @@ export function EventDetailsPage({
               <button
                 type="button"
                 onClick={() => setReported(true)}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-white/92 px-3.5 text-[13px] font-medium leading-[20px] text-[#d80027] shadow-sm backdrop-blur-md transition-colors hover:bg-white lg:hidden"
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-white/92 px-3.5 text-[13px] font-medium leading-[20px] text-[#d80027] backdrop-blur-md transition-colors hover:bg-white lg:hidden"
               >
                 <img src="/assets/261e8.svg" alt="" className="size-5 shrink-0" />
                 <span>{reported ? 'Event reported' : 'Report this event'}</span>

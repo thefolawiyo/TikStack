@@ -43,7 +43,9 @@ export function SelectAccountTypePage({
       return;
     }
     setShowError(false);
-    if (onContinue) {
+    if (selectedType === 'company-agency' && onContinue) {
+      onContinue(selectedType);
+    } else if (onContinue && selectedType !== 'solo-planner') {
       onContinue(selectedType);
     } else {
       setContinued(true);
@@ -67,7 +69,7 @@ export function SelectAccountTypePage({
 
           {/* Heading & Subtitle */}
           <div className="mt-10 flex flex-col gap-2">
-            <h1 className="font-display text-[28px] font-bold leading-[1.2] tracking-[-0.025em] text-[#2e2e2e] sm:text-[32px]">
+            <h1 className="font-display text-[28px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#2e2e2e] sm:text-[32px]">
               Select Account Type
             </h1>
             <p className="text-[16px] font-normal leading-[24px] text-[#807e7e]">
@@ -91,7 +93,7 @@ export function SelectAccountTypePage({
                   aria-pressed={isSelected}
                   className={`flex w-full cursor-pointer flex-col items-start gap-6 rounded-[15px] px-6 py-5 text-left transition-all ${
                     isSelected
-                      ? 'border border-[#ff5200] bg-[#fff8f5] shadow-[0_6px_20px_-10px_rgba(255,82,0,0.28)]'
+                      ? 'border border-[#ff5200] bg-[#fff8f5]'
                       : 'border-[0.5px] border-[#e7e5e5] bg-white hover:border-[#d4d2d2] hover:bg-[#fafafa]'
                   }`}
                 >
@@ -164,7 +166,7 @@ export function SelectAccountTypePage({
 
       {/* Right Column: Full-Height Rounded Concert Stage Photo */}
       <div className="hidden p-6 lg:block">
-        <div className="sticky top-6 h-[calc(100vh-48px)] w-full overflow-hidden rounded-[20px] bg-[#e3e3e3]">
+        <div className="sticky top-6 h-[calc(100vh-48px)] w-full overflow-hidden rounded-[25px] bg-[#e3e3e3]">
           <img
             src="/assets/97a51.png"
             alt="Crowd enjoying a live concert under stage lights"

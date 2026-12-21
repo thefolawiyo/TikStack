@@ -45,7 +45,7 @@ export function CookieConsentBanner({
       aria-label="Cookie consent"
       className="fixed bottom-4 left-1/2 z-50 w-[calc(100%-32px)] max-w-[660px] -translate-x-1/2 sm:bottom-10 sm:w-auto sm:max-w-none"
     >
-      <div className="animate-cookie-enter flex flex-col gap-3 rounded-[16px] border-[0.5px] border-[#e7e5e5] bg-white p-4 shadow-[0px_8px_50px_40px_rgba(186,186,186,0.1)] sm:flex-row sm:items-center sm:gap-6 sm:py-2 sm:pl-4 sm:pr-2">
+      <div className="animate-cookie-enter flex flex-col gap-3 rounded-[16px] border-[0.5px] border-[#e7e5e5] bg-white p-4 sm:flex-row sm:items-center sm:gap-6 sm:py-2 sm:pl-4 sm:pr-2">
         <p className="text-[14px] font-normal leading-[20px] text-[#807e7e] sm:whitespace-nowrap">
           <span>By using this website, you agree to our </span>
           <button

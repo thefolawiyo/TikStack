@@ -69,14 +69,24 @@ export function ToolkitBentoSection() {
 
               {/* Live Chart Surface (Figma 77:894) */}
               <div className="mt-6 rounded-2xl bg-white pt-4">
-                <div className="flex items-center gap-14 text-[#2b3037]">
-                  <div>
-                    <p className="text-[13px] leading-[20px]">Events</p>
-                    <p className="font-display text-[19px] font-bold leading-[26px] tracking-[-0.02em]">8</p>
+                <div className="flex flex-wrap items-center gap-6 text-[#2b3037] sm:gap-10">
+                  <div className="flex flex-col gap-1">
+                    <p className="text-[13px] leading-[20px] text-[#807e7e]">Active Events</p>
+                    <p className="font-display text-[16px] font-semibold leading-[24px] text-[#2b3037]">
+                      8
+                    </p>
                   </div>
-                  <div>
-                    <p className="text-[13px] leading-[20px]">Total Sales</p>
-                    <p className="font-display text-[19px] font-bold leading-[26px] tracking-[-0.02em]">93.07%</p>
+                  <div className="flex flex-col gap-1">
+                    <p className="text-[13px] leading-[20px] text-[#807e7e]">Total Sales Velocity</p>
+                    <p className="font-display text-[16px] font-semibold leading-[24px] text-[#2b3037]">
+                      93.07%
+                    </p>
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <p className="text-[13px] leading-[20px] text-[#807e7e]">Door Status</p>
+                    <p className="font-display text-[16px] font-semibold leading-[24px] text-[#00a552]">
+                      Admitted - 0.4s
+                    </p>
                   </div>
                 </div>
 
@@ -104,7 +114,7 @@ export function ToolkitBentoSection() {
                     <img src="/assets/0c7b2.svg" alt="" className="size-3.5" />
                   </div>
                   {/* Hover pill ₦600K */}
-                  <div className="absolute left-[69.38%] top-[21px] rounded-full bg-[#ff5200] px-3 py-1 text-[14px] font-medium leading-[20px] text-white shadow-sm">
+                  <div className="absolute left-[69.38%] top-[21px] rounded-full bg-[#ff5200] px-3 py-1 text-[14px] font-medium leading-[20px] text-white">
                     ₦600K
                   </div>
                   {/* Data dots */}
@@ -182,7 +192,7 @@ export function ToolkitBentoSection() {
                       <span className="size-1 rounded-full bg-[#ff5200]" />
                     </span>
                     <span className="text-[12px] font-medium leading-[16px] text-[#807e7e]">
-                      REVENUE
+                      TICKET
                     </span>
                   </div>
                   <h3 className="mt-4 font-display text-[20px] font-semibold leading-[28px] tracking-[-0.02em] text-[#2e2e2e]">
@@ -260,7 +270,7 @@ export function ToolkitBentoSection() {
                       className="relative flex h-full flex-1 flex-col items-center justify-end"
                     >
                       {isHovered && (
-                        <span className="absolute -top-7 rounded-md bg-white px-2 py-0.5 text-[11px] font-medium text-[#2e2e2e] shadow">
+                        <span className="absolute -top-7 rounded-md bg-white px-2 py-0.5 text-[11px] font-medium text-[#2e2e2e]">
                           {bar.value}
                         </span>
                       )}

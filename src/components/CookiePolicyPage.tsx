@@ -173,7 +173,7 @@ export function CookiePolicyPage({
                       } ${isEssential ? 'cursor-not-allowed opacity-75' : 'cursor-pointer'}`}
                     >
                       <span
-                        className={`inline-block size-5 transform rounded-full bg-white shadow transition-transform ${
+                        className={`inline-block size-5 transform rounded-full bg-white transition-transform ${
                           checked ? 'translate-x-6' : 'translate-x-1'
                         }`}
                       />

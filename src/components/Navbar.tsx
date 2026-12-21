@@ -112,8 +112,8 @@ export function Navbar({
   const barSurfaceClass =
     isScrolled || mobileMenuOpen
       ? isDark
-        ? 'border-b border-white/10 bg-[#181717]/95 backdrop-blur-xl shadow-[0_12px_32px_-16px_rgba(0,0,0,0.45)]'
-        : 'border-b border-[#e7e5e5] bg-white/97 backdrop-blur-xl shadow-[0_10px_28px_-16px_rgba(0,0,0,0.12)]'
+        ? 'border-b border-white/10 bg-[#181717]/95 backdrop-blur-xl'
+        : 'border-b border-[#e7e5e5] bg-white/97 backdrop-blur-xl'
       : 'border-b border-transparent bg-transparent';
 
   return (
@@ -189,7 +189,7 @@ export function Navbar({
                 />
               </button>
               {platformOpen && (
-                <div className="absolute left-0 top-9 z-30 w-48 rounded-xl border border-[#e7e5e5] bg-white p-1.5 shadow-lg">
+                <div className="absolute left-0 top-9 z-30 w-48 rounded-xl border border-[#e7e5e5] bg-white p-1.5">
                   <button
                     type="button"
                     onClick={() => {
@@ -272,7 +272,7 @@ export function Navbar({
                 />
               </button>
               {helpOpen && (
-                <div className="absolute right-0 top-9 z-30 w-44 rounded-xl border border-[#e7e5e5] bg-white p-1.5 shadow-lg">
+                <div className="absolute right-0 top-9 z-30 w-44 rounded-xl border border-[#e7e5e5] bg-white p-1.5">
                   <button
                     type="button"
                     onClick={() => {

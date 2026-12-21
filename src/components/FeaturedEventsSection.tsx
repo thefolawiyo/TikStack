@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CATEGORY_PILLS, CITIES, EVENTS_DATA, type EventItem } from '../data/jamboData';
+import { EmptyEventsState } from './EmptyEventsState';
 
 interface FeaturedEventsSectionProps {
   searchQuery: string;
@@ -89,7 +90,7 @@ export function FeaturedEventsSection({
                 />
               </button>
               {cityOpen && (
-                <div className="absolute right-0 top-12 z-30 w-44 rounded-xl border border-[#e7e5e5] bg-white p-1.5 shadow-lg">
+                <div className="absolute right-0 top-12 z-30 w-44 rounded-xl border border-[#e7e5e5] bg-white p-1.5">
                   {CITIES.map((city) => (
                     <button
                       key={city}
@@ -183,7 +184,7 @@ export function FeaturedEventsSection({
               <article
                 key={evt.id}
                 onClick={() => onSelectEvent(evt)}
-                className="group flex cursor-pointer flex-col overflow-hidden rounded-[24px] border-[0.5px] border-[#e7e5e5] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0px_14px_30px_-14px_rgba(46,46,46,0.14)]"
+                className="group flex cursor-pointer flex-col overflow-hidden rounded-[24px] border-[0.5px] border-[#e7e5e5] bg-white transition-all duration-200 hover:-translate-y-0.5"
               >
                 {/* Cover Image */}
                 <div className="relative h-[192px] w-full overflow-hidden bg-[#f4f3f3]">
@@ -252,19 +253,7 @@ export function FeaturedEventsSection({
             ))}
           </div>
         ) : (
-          <div className="mt-10 flex flex-col items-center justify-center rounded-[24px] border border-dashed border-[#d4d2d2] py-16 text-center">
-            <p className="font-display text-[22px] font-bold tracking-[-0.02em] text-[#2e2e2e]">No events found</p>
-            <p className="mt-2 max-w-md text-[14px] text-[#807e7e]">
-              Try switching your category or city filter to discover more upcoming events on Jambo.
-            </p>
-            <button
-              type="button"
-              onClick={handleResetFilters}
-              className="btn-jambo-primary mt-5 inline-flex h-[46px] cursor-pointer items-center justify-center rounded-[15px] px-5 text-[14px] font-semibold text-white"
-            >
-              <span>Show all featured events</span>
-            </button>
-          </div>
+          <EmptyEventsState />
         )}
       </div>
     </section>

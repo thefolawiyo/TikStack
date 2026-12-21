@@ -7,6 +7,7 @@ import {
 } from '../data/jamboData';
 import { Navbar } from './Navbar';
 import { FooterSection } from './FooterSection';
+import { EmptyEventsState } from './EmptyEventsState';
 
 interface ExploreEventsPageProps {
   initialSearchQuery?: string;
@@ -189,7 +190,7 @@ export function ExploreEventsPage({
                     />
                   </button>
                   {openDropdown === 'scope' && (
-                    <div className="absolute left-0 top-12 z-30 w-48 rounded-xl border border-[#e7e5e5] bg-white p-1.5 shadow-lg sm:top-10 sm:w-44">
+                    <div className="absolute left-0 top-12 z-30 w-48 rounded-xl border border-[#e7e5e5] bg-white p-1.5 sm:top-10 sm:w-44">
                       {SCOPE_OPTIONS.map((opt) => (
                         <button
                           key={opt}
@@ -257,7 +258,7 @@ export function ExploreEventsPage({
                     />
                   </button>
                   {openDropdown === 'location' && (
-                    <div className="absolute left-0 top-13 z-30 w-44 rounded-xl border border-[#e7e5e5] bg-white p-1.5 shadow-lg sm:left-auto sm:right-0">
+                    <div className="absolute left-0 top-13 z-30 w-44 rounded-xl border border-[#e7e5e5] bg-white p-1.5 sm:left-auto sm:right-0">
                       {CITIES.map((city) => (
                         <button
                           key={city}
@@ -305,7 +306,7 @@ export function ExploreEventsPage({
                     />
                   </button>
                   {openDropdown === 'price' && (
-                    <div className="absolute left-1/2 top-13 z-30 w-44 -translate-x-1/2 rounded-xl border border-[#e7e5e5] bg-white p-1.5 shadow-lg sm:left-auto sm:right-0 sm:translate-x-0">
+                    <div className="absolute left-1/2 top-13 z-30 w-44 -translate-x-1/2 rounded-xl border border-[#e7e5e5] bg-white p-1.5 sm:left-auto sm:right-0 sm:translate-x-0">
                       {PRICE_OPTIONS.map((price) => (
                         <button
                           key={price}
@@ -353,7 +354,7 @@ export function ExploreEventsPage({
                     />
                   </button>
                   {openDropdown === 'date' && (
-                    <div className="absolute right-0 top-13 z-30 w-44 rounded-xl border border-[#e7e5e5] bg-white p-1.5 shadow-lg">
+                    <div className="absolute right-0 top-13 z-30 w-44 rounded-xl border border-[#e7e5e5] bg-white p-1.5">
                       {DATE_OPTIONS.map((opt) => (
                         <button
                           key={opt}
@@ -396,7 +397,7 @@ export function ExploreEventsPage({
                       <article
                         key={evt.id}
                         onClick={() => onSelectEvent(evt)}
-                        className="group flex cursor-pointer flex-col overflow-hidden rounded-[24px] border-[0.5px] border-[#e7e5e5] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0px_14px_30px_-14px_rgba(46,46,46,0.14)]"
+                        className="group flex cursor-pointer flex-col overflow-hidden rounded-[24px] border-[0.5px] border-[#e7e5e5] bg-white transition-all duration-200 hover:-translate-y-0.5"
                       >
                         <div className="relative h-[192px] w-full overflow-hidden bg-[#f4f3f3]">
                           <img
@@ -466,19 +467,7 @@ export function ExploreEventsPage({
                 </div>
               ) : (
                 /* Empty Search State (Figma 153:3198) */
-                <div className="mx-auto flex min-h-[540px] max-w-[588px] flex-col items-center justify-center py-20 text-center">
-                  <img
-                    src="/assets/empty_search_state.png"
-                    alt=""
-                    className="size-[200px] object-contain"
-                  />
-                  <h1 className="mt-6 font-display text-[28px] font-bold leading-[1.18] tracking-[-0.025em] text-[#2e2e2e] sm:text-[36px] sm:leading-[1.15]">
-                    No result found.
-                  </h1>
-                  <p className="mt-2 text-[16px] leading-[24px] text-[#807e7e]">
-                    No event match your search keywords at the moment. Try a different keyword.
-                  </p>
-                </div>
+                <EmptyEventsState />
               )
             ) : (
               /* Featured Events Spotlight Section */
@@ -602,28 +591,29 @@ export function ExploreEventsPage({
         {!isSearchMode && (
           <section className="bg-white py-16">
             <div className="mx-auto max-w-[1440px] px-6 lg:px-[120px]">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <h2 className="font-display text-[28px] font-bold leading-[1.18] tracking-[-0.025em] text-[#2e2e2e] sm:text-[36px] sm:leading-[1.15]">
-                  All Events
-                </h2>
-                {hasActiveFilters && (
-                  <button
-                    type="button"
-                    onClick={handleResetFilters}
-                    className="cursor-pointer text-[13px] font-medium text-[#ff5200] hover:underline"
-                  >
-                    Clear filters ({filteredEvents.length} shown)
-                  </button>
-                )}
-              </div>
-
               {filteredEvents.length > 0 ? (
-                <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <>
+                  <div className="flex flex-wrap items-center justify-between gap-4">
+                    <h2 className="font-display text-[28px] font-bold leading-[1.18] tracking-[-0.025em] text-[#2e2e2e] sm:text-[36px] sm:leading-[1.15]">
+                      All Events
+                    </h2>
+                    {hasActiveFilters && (
+                      <button
+                        type="button"
+                        onClick={handleResetFilters}
+                        className="cursor-pointer text-[13px] font-medium text-[#ff5200] hover:underline"
+                      >
+                        Clear filters ({filteredEvents.length} shown)
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {filteredEvents.map((evt) => (
                     <article
                       key={evt.id}
                       onClick={() => onSelectEvent(evt)}
-                      className="group flex cursor-pointer flex-col overflow-hidden rounded-[24px] border-[0.5px] border-[#e7e5e5] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0px_14px_30px_-14px_rgba(46,46,46,0.14)]"
+                      className="group flex cursor-pointer flex-col overflow-hidden rounded-[24px] border-[0.5px] border-[#e7e5e5] bg-white transition-all duration-200 hover:-translate-y-0.5"
                     >
                       <div className="relative h-[192px] w-full overflow-hidden bg-[#f4f3f3]">
                         <img
@@ -690,29 +680,12 @@ export function ExploreEventsPage({
                     </article>
                   ))}
                 </div>
-              ) : (
-                <div className="mt-8 flex flex-col items-center justify-center rounded-[24px] border border-dashed border-[#d4d2d2] py-16 text-center">
-                  <p className="font-display text-[22px] font-bold tracking-[-0.02em] text-[#2e2e2e]">
-                    No matching events
-                  </p>
-                  <p className="mt-2 max-w-md text-[14px] text-[#807e7e]">
-                    Try adjusting your search term, location, price, or date filters.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={handleResetFilters}
-                    className="btn-jambo-primary mt-5 inline-flex h-[46px] cursor-pointer items-center justify-center rounded-[15px] px-5 text-[14px] font-semibold text-white"
-                  >
-                    <span>Reset all filters</span>
-                  </button>
-                </div>
-              )}
 
-              {/* Bottom Numbered Pagination (Figma 149:8559) */}
-              <nav
-                aria-label="Pagination"
-                className="mt-14 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2"
-              >
+                {/* Bottom Numbered Pagination (Figma 149:8559) */}
+                <nav
+                  aria-label="Pagination"
+                  className="mt-14 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2"
+                >
                 <button
                   type="button"
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
@@ -760,6 +733,10 @@ export function ExploreEventsPage({
                   <img src="/assets/2c00d.svg" alt="" className="size-5" />
                 </button>
               </nav>
+                </>
+              ) : (
+                <EmptyEventsState />
+              )}
             </div>
           </section>
         )}
