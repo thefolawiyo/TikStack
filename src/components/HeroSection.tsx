@@ -165,12 +165,12 @@ export function HeroSection({
         <img
           src="/assets/hero-grid-lines.svg"
           alt=""
-          className="absolute left-1/2 top-[247px] h-[645.4px] w-[1419.88px] max-w-none -translate-x-1/2"
+          className="absolute left-1/2 top-[240px] h-[545.11px] w-[1199.24px] max-w-none -translate-x-1/2"
         />
         <img
           src="/assets/hero-grid-crosses.svg"
           alt=""
-          className="absolute left-1/2 top-[237px] h-[664.76px] w-[1439.24px] max-w-none -translate-x-1/2"
+          className="absolute left-1/2 top-[180px] h-[664.76px] w-[1439.24px] max-w-none -translate-x-1/2"
         />
       </div>
 
