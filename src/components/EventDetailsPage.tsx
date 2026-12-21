@@ -154,7 +154,7 @@ function getDefaultDescription(event: EventItem): {
       paragraphs: event.description,
       more:
         event.extendedDescription ??
-        'Attendees will enjoy curated sessions, live Q&A, networking lounges, and exclusive digital perks delivered straight to their Jambo pass.',
+        'Attendees will enjoy curated sessions, live Q&A, networking lounges, and exclusive digital perks delivered straight to their TixStack pass.',
     };
   }
 
@@ -165,7 +165,7 @@ function getDefaultDescription(event: EventItem): {
       'Expect seamless 0.4s QR check-in at the door, curated experiences throughout the venue, and instant ticket delivery straight to your inbox and mobile wallet.',
     ],
     more:
-      'Doors open 45 minutes before the scheduled start time. Bring your Jambo QR pass (email, Apple Wallet, or Google Wallet) for express admission and access to all event zones.',
+      'Doors open 45 minutes before the scheduled start time. Bring your TixStack QR pass (email, Apple Wallet, or Google Wallet) for express admission and access to all event zones.',
   };
 }
 
@@ -233,7 +233,7 @@ function DirectionMapCard({ address }: { address: string }) {
 }
 
 function HostedByBlock({ organizerName }: { organizerName: string }) {
-  const initial = organizerName.trim().charAt(0).toUpperCase() || 'J';
+  const initial = organizerName.trim().charAt(0).toUpperCase() || 'T';
 
   return (
     <div className="flex w-full flex-col gap-4">
@@ -276,7 +276,7 @@ export function EventDetailsPage({
   const [reported, setReported] = useState(false);
 
   const { paragraphs, more } = getDefaultDescription(event);
-  const organizerName = event.organizerName ?? 'Jambo Events Collective';
+  const organizerName = event.organizerName ?? 'TixStack Events Collective';
   const fullAddress =
     event.fullAddress ??
     `${event.venue}, ${event.city}`;

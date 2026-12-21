@@ -80,7 +80,7 @@ export function FooterSection({ onNavigateAbout }: FooterSectionProps = {}) {
     setEmail('');
   };
 
-  // Multi-layer parallax on the giant Jambo watermark
+  // Multi-layer parallax on the giant TixStack watermark
   const watermarkY = (1 - scrollProgress) * -72;
   const watermarkScale = 0.96 + scrollProgress * 0.04;
 
@@ -90,18 +90,34 @@ export function FooterSection({ onNavigateAbout }: FooterSectionProps = {}) {
         id="footer"
         className="relative overflow-hidden bg-[#2e2e2e] text-white"
       >
-        {/* Giant "Jambo" Watermark SVG with independent depth parallax (Figma 70:713) */}
+        {/* Giant "TixStack" Watermark SVG with independent depth parallax */}
         <div
           className="pointer-events-none mx-auto max-w-[1200px] px-6 pt-0 will-change-transform"
           style={{
             transform: `translate3d(0, ${watermarkY.toFixed(1)}px, 0) scale(${watermarkScale.toFixed(4)})`,
           }}
         >
-          <img
-            src="/assets/01eed.svg"
-            alt="Jambo"
-            className="h-auto w-full select-none"
-          />
+          <svg
+            viewBox="0 0 1200 350"
+            className="block h-auto w-full select-none overflow-visible"
+            role="img"
+            aria-label="TixStack"
+          >
+            <text
+              x="600"
+              y="295"
+              textAnchor="middle"
+              fill="#474646"
+              opacity="0.4"
+              style={{
+                fontFamily: "'Instrument Serif', Georgia, serif",
+                fontSize: '345px',
+                letterSpacing: '-0.02em',
+              }}
+            >
+              TixStack
+            </text>
+          </svg>
         </div>
 
         {/* Newsletter & Socials Block with Staggered Cascade Entrance (Figma 70:750) */}
@@ -166,7 +182,7 @@ export function FooterSection({ onNavigateAbout }: FooterSectionProps = {}) {
                 href="https://x.com"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Jambo on X"
+                aria-label="TixStack on X"
                 className="flex size-11 items-center justify-center rounded-[12px] border border-[#4a4a4a] bg-[#383838] transition-colors hover:border-[#807e7e]"
               >
                 <img src="/assets/baeb6.svg" alt="" className="size-5" />
@@ -175,7 +191,7 @@ export function FooterSection({ onNavigateAbout }: FooterSectionProps = {}) {
                 href="https://instagram.com"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Jambo on Instagram"
+                aria-label="TixStack on Instagram"
                 className="flex size-11 items-center justify-center rounded-[12px] border border-[#4a4a4a] bg-[#383838] transition-colors hover:border-[#807e7e]"
               >
                 <img src="/assets/0f7a2.svg" alt="" className="size-5" />
@@ -184,7 +200,7 @@ export function FooterSection({ onNavigateAbout }: FooterSectionProps = {}) {
                 href="https://youtube.com"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Jambo on YouTube"
+                aria-label="TixStack on YouTube"
                 className="flex size-11 items-center justify-center rounded-[12px] border border-[#4a4a4a] bg-[#383838] transition-colors hover:border-[#807e7e]"
               >
                 <img src="/assets/9d03e.svg" alt="" className="size-5" />
@@ -229,7 +245,7 @@ export function FooterSection({ onNavigateAbout }: FooterSectionProps = {}) {
             </nav>
 
             <p className="text-[14px] font-medium leading-[20px] text-[#807e7e]">
-              © 2026 Jambo Technologies Ltd. Lagos, Nigeria.
+              © 2026 TixStack Technologies Ltd. Lagos, Nigeria.
             </p>
           </div>
         </div>

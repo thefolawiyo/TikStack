@@ -587,7 +587,7 @@ export const FAQS_DATA: FaqItem[] = [
   {
     question: 'Can I get a refund?',
     answer:
-      'Refund policies are set by each event organizer and clearly displayed on the event page before checkout. If an event is cancelled or rescheduled, Jambo automatically processes your refund.',
+      'Refund policies are set by each event organizer and clearly displayed on the event page before checkout. If an event is cancelled or rescheduled, TixStack automatically processes your refund.',
   },
   {
     question: 'How do organizers get paid?',
@@ -600,9 +600,9 @@ export const FAQS_DATA: FaqItem[] = [
       'Yes. Every QR code is cryptographically signed and validated in 0.4 seconds via our door-staff scanner app, with offline mode built in so duplicate or forged tickets are blocked even without Wi-Fi.',
   },
   {
-    question: 'What does Jambo charge?',
+    question: 'What does TixStack charge?',
     answer:
-      'Free events are 100% free to host. For paid tickets, Jambo charges a flat 2.5% + ₦100 per ticket — and you can choose to absorb the fee or pass it to the buyer at checkout.',
+      'Free events are 100% free to host. For paid tickets, TixStack charges a flat 2.5% + ₦100 per ticket — and you can choose to absorb the fee or pass it to the buyer at checkout.',
   },
   {
     question: 'Can I bring my existing audience?',

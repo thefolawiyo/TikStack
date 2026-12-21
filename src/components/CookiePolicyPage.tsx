@@ -18,7 +18,7 @@ const COOKIE_CATEGORIES = [
     title: 'Strictly Necessary Cookies',
     badge: 'Always Active',
     description:
-      'Required for core Jambo functionality including ticket checkout sessions, QR pass delivery, fraud prevention, and secure payment processing via Paystack and Flutterwave.',
+      'Required for core TixStack functionality including ticket checkout sessions, QR pass delivery, fraud prevention, and secure payment processing via Paystack and Flutterwave.',
     examples: 'Session ID, CSRF protection token, checkout cart state, cookie consent preference.',
   },
   {
@@ -95,14 +95,14 @@ export function CookiePolicyPage({
             Cookie Policy
           </h1>
           <p className="mt-3 text-[15px] leading-[1.65] text-[#807e7e] sm:text-[16px]">
-            Last updated: November 2026 · Jambo Technologies Ltd., Lagos, Nigeria.
+            Last updated: November 2026 · TixStack Technologies Ltd., Lagos, Nigeria.
           </p>
         </div>
 
         {/* Intro */}
         <section className="mt-8 space-y-4 text-[15px] leading-[1.7] text-[#5c5a5a] sm:text-[16px]">
           <p>
-            This Cookie Policy explains how <strong className="font-semibold text-[#2e2e2e]">Jambo</strong>{' '}
+            This Cookie Policy explains how <strong className="font-semibold text-[#2e2e2e]">TixStack</strong>{' '}
             uses cookies and similar local-storage technologies when you browse events, purchase
             tickets, or manage shows on our platform.
           </p>
@@ -218,13 +218,13 @@ export function CookiePolicyPage({
               Questions?
             </h2>
             <p className="mt-2">
-              If you have questions about how Jambo handles cookies or privacy under the Nigeria
+              If you have questions about how TixStack handles cookies or privacy under the Nigeria
               Data Protection Act (NDPA), reach out to{' '}
               <a
-                href="mailto:privacy@jambo.events"
+                href="mailto:privacy@tixstack.events"
                 className="font-medium text-[#ff5200] underline underline-offset-2 hover:opacity-80"
               >
-                privacy@jambo.events
+                privacy@tixstack.events
               </a>
               .
             </p>

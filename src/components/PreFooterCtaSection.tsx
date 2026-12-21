@@ -14,7 +14,7 @@ export function PreFooterCtaSection({
           <h2 className="font-display text-[36px] font-bold leading-[1.12] tracking-[-0.03em] text-[#2e2e2e] sm:text-[48px] sm:leading-[56px] sm:tracking-[-0.035em]">
             Start hosting{' '}
             <em className="font-serif-brand font-normal italic text-[#ff5200]">unforgettable</em>{' '}
-            events with Jambo.
+            events with TixStack.
           </h2>
           <p className="mt-4 text-[16px] leading-[24px] text-[#807e7e]">
             Free events are 100% free. Paid tickets are a flat 2.5% + ₦100 with 48-hour local bank

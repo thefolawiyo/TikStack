@@ -150,7 +150,7 @@ export function ActionModal({ mode, onClose }: ActionModalProps) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={isCreate ? 'Create your event' : 'Sign in to Jambo'}
+      aria-label={isCreate ? 'Create your event' : 'Sign in to TixStack'}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
       onClick={onClose}
     >
@@ -161,7 +161,7 @@ export function ActionModal({ mode, onClose }: ActionModalProps) {
         <div className="flex items-start justify-between gap-3">
           <div>
             <h3 className="font-display text-[24px] font-bold leading-[30px] tracking-[-0.02em] text-[#2e2e2e]">
-              {isCreate ? 'Create your event' : 'Welcome back to Jambo'}
+              {isCreate ? 'Create your event' : 'Welcome back to TixStack'}
             </h3>
             <p className="mt-1 text-[14px] text-[#807e7e]">
               {isCreate
@@ -221,7 +221,7 @@ export function ActionModal({ mode, onClose }: ActionModalProps) {
               <input
                 type="email"
                 required
-                placeholder="you@jambo.events"
+                placeholder="you@tixstack.events"
                 className="mt-1.5 w-full rounded-xl border border-[#d4d2d2] px-3.5 py-2.5 text-[14px] focus:border-[#ff5200] focus:outline-none"
               />
             </div>

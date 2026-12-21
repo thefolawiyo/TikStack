@@ -138,14 +138,14 @@ export function Navbar({
             className="flex min-h-[44px] cursor-pointer items-center gap-2 pr-2"
           >
             <span className="flex size-8 items-center justify-center rounded-2xl bg-[#ff5200] font-serif-brand text-[18px] font-normal leading-[18px] tracking-[-0.18px] text-white">
-              J
+              T
             </span>
             <span
               className={`font-serif-brand text-[20px] font-normal leading-[28px] tracking-[-0.5px] ${
                 isDark ? 'text-white' : 'text-[#2e2e2e]'
               }`}
             >
-              Jambo
+              TixStack
             </span>
           </button>
 

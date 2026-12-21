@@ -12,25 +12,25 @@ const BANNER_TABS: BannerTab[] = [
     id: 'gateway',
     label: 'Gateway',
     caption: 'Secure Payment Gateway — Bank-grade checkout in NGN, USD & GBP',
-    command: 'jambo checkout init --methods card,transfer,ussd,applepay',
+    command: 'tixstack checkout init --methods card,transfer,ussd,applepay',
   },
   {
     id: 'qr',
     label: '0.4s QR',
     caption: 'Offline-Ready QR Check-in — Scan guests in under half a second',
-    command: 'jambo door scan --offline-sync --latency-target 400ms',
+    command: 'tixstack door scan --offline-sync --latency-target 400ms',
   },
   {
     id: 'promo',
     label: 'Promo Tools',
     caption: 'Built-in Promo Tools — Launch discount codes & affiliate links',
-    command: 'jambo promo create --code DETTYDEC --discount 15% --track',
+    command: 'tixstack promo create --code DETTYDEC --discount 15% --track',
   },
   {
     id: 'payouts',
     label: '48h Payouts',
     caption: 'Fast & Easy Payouts — Schedule automatic 48h bank settlement',
-    command: 'jambo payout schedule --currency NGN --window 48h --auto-settle',
+    command: 'tixstack payout schedule --currency NGN --window 48h --auto-settle',
   },
 ];
 

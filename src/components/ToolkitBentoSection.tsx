@@ -170,7 +170,7 @@ export function ToolkitBentoSection() {
                   </div>
                   <div className="flex flex-col gap-1">
                     <span className="font-mono text-[12px] leading-[20px] text-[#2e2e2e]">
-                      #JMB-04812
+                      #TXS-04812
                     </span>
                     <div className="flex items-center gap-2">
                       <span className="flex size-2 items-center justify-center rounded-full bg-[#e6faf6]">
