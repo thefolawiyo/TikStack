@@ -5,6 +5,7 @@ import { StepsSection } from './components/StepsSection';
 import { BuiltInNaijaBanner } from './components/BuiltInNaijaBanner';
 import { BuiltInNaijaSection } from './components/BuiltInNaijaSection';
 import { ProducersSection } from './components/ProducersSection';
+import { SellOutRoomsSection } from './components/SellOutRoomsSection';
 import { ToolkitBentoSection } from './components/ToolkitBentoSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { FaqsSection } from './components/FaqsSection';
@@ -362,6 +363,8 @@ export default function App() {
             <BuiltInNaijaSection />
 
             <ProducersSection onOpenCreateModal={navigateToGetStarted} />
+
+            <SellOutRoomsSection onOpenCreateModal={navigateToGetStarted} />
 
             <TestimonialsSection />
 

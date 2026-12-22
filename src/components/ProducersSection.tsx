@@ -63,13 +63,13 @@ export function ProducersSection({ onOpenCreateModal }: ProducersSectionProps) {
         {/* Bottom Full-Width Media Showcase (Figma 52:903) */}
         <div className="mt-12 h-[340px] w-full overflow-hidden rounded-[25px] bg-[#f4f3f3] sm:h-[440px] lg:h-[544px]">
           <video
-            src="/assets/producer_video.mp4"
-            poster="/assets/producer_photo.png"
+            src="/assets/producers-showcase.mp4"
             autoPlay
             loop
             muted
             playsInline
-            aria-label="Event producer reviewing live event metrics on a tablet"
+            preload="metadata"
+            aria-label="Event producers collaborating and planning a live event"
             className="h-full w-full object-cover object-center"
           />
         </div>
