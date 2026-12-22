@@ -92,7 +92,7 @@ const JOURNEY_MILESTONES = [
     year: '2022',
     title: 'Our first 10,000 tickets',
     description:
-      "Native Land's first-ever festival ran on TixStack. We learnt what 'live ops' really meant at 11pm on a Saturday.",
+      "Native Land's first-ever festival ran on TikStack. We learnt what 'live ops' really meant at 11pm on a Saturday.",
   },
   {
     year: '2023',
@@ -428,7 +428,7 @@ export function AboutPage({
           </h1>
 
           <p className="mt-7 max-w-[640px] text-[17px] leading-[1.6] text-white/75 sm:text-[18px]">
-            TixStack was born in a third-mainland traffic jam in Lagos, on the way back from another
+            TikStack was born in a third-mainland traffic jam in Lagos, on the way back from another
             sold-out show that couldn&apos;t quite get its tickets right. We thought Africa deserved
             better. So we built it.
           </p>
@@ -534,7 +534,7 @@ export function AboutPage({
               </p>
               <p>
                 By the time the sun came up over Bode Thomas, we had sketched what would become
-                TixStack on the back of a Glo recharge card. Four years later, we power the gates of
+                TikStack on the back of a Glo recharge card. Four years later, we power the gates of
                 some of Africa&apos;s biggest stages — from Eko Hotel to Cape Town Stadium.
               </p>
             </div>
@@ -747,7 +747,7 @@ export function AboutPage({
             </h2>
           </div>
           <p className="max-w-[360px] text-[15px] leading-[1.6] text-[#807e7e] md:text-right">
-            Frames captured by our ops team across the continent. Every single one ran on TixStack.
+            Frames captured by our ops team across the continent. Every single one ran on TikStack.
           </p>
         </div>
 
@@ -904,7 +904,7 @@ export function AboutPage({
                 onClick={onOpenCreateModal}
                 className="btn-jambo-interactive inline-flex h-[46px] cursor-pointer items-center justify-center gap-2 rounded-[15px] border border-white/20 bg-white/5 px-6 text-[15px] font-semibold text-white hover:border-white/35 hover:bg-white/12"
               >
-                <span>Host on TixStack</span>
+                <span>Host on TikStack</span>
               </button>
             </div>
           </div>

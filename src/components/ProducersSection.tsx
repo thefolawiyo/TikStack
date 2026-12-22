@@ -20,12 +20,12 @@ export function ProducersSection({ onOpenCreateModal }: ProducersSectionProps) {
                 <span className="relative inline-flex size-2 rounded-full bg-[#ff5200]" />
               </span>
               <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#575555]">
-                TixStack for Producers
+                TikStack for Producers
               </span>
             </div>
 
             <p className="mt-5 text-[16px] leading-[24px] text-[#807e7e]">
-              From your first 50 tickets to your 50,000th, TixStack grows with the show. Built with
+              From your first 50 tickets to your 50,000th, TikStack grows with the show. Built with
               input from independent promoters and the venues that host them.
             </p>
 

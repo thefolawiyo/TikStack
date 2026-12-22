@@ -220,7 +220,7 @@ export function HeroSection({
 
           {/* Subtitle (Figma 402:4471) */}
           <p className="mt-4 max-w-[588px] text-[16px] font-normal leading-[26px] text-[#807e7e] sm:text-[18px] sm:leading-[32px]">
-            TixStack is the all-in-one ticketing and event platform built for the moments people
+            TikStack is the all-in-one ticketing and event platform built for the moments people
             remember. Discover what&apos;s on, book in seconds, and run shows your audience will
             rave about.
           </p>
@@ -334,7 +334,7 @@ export function HeroSection({
                     <span className="text-[12px] leading-[16px] text-[#807e7e]">
                       Woodland Forest Park · Lagos
                     </span>
-                    <span className="text-[12px] leading-[16px] text-[#2e2e2e]">#TXS-04812</span>
+                    <span className="text-[12px] leading-[16px] text-[#2e2e2e]">#TKS-04812</span>
                   </div>
                 </div>
               </div>
@@ -443,7 +443,7 @@ export function HeroSection({
                     <span className="text-[12px] leading-[16px] text-[#807e7e]">
                       Woodland Forest Park · Lagos
                     </span>
-                    <span className="text-[12px] leading-[16px] text-[#2e2e2e]">#TXS-04812</span>
+                    <span className="text-[12px] leading-[16px] text-[#2e2e2e]">#TKS-04812</span>
                   </div>
                 </div>
               </div>

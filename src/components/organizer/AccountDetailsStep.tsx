@@ -315,7 +315,7 @@ export function AccountDetailsStep({
                   onChange({ email: e.target.value });
                   clearError('email');
                 }}
-                placeholder="e.g. alex@tixstack.com"
+                placeholder="e.g. alex@tikstack.com"
                 className="w-full min-w-0 bg-transparent text-[14px] text-[#2e2e2e] placeholder:text-[#807e7e] focus:outline-none"
               />
             </div>

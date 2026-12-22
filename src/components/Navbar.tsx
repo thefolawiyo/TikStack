@@ -145,7 +145,7 @@ export function Navbar({
                 isDark ? 'text-white' : 'text-[#2e2e2e]'
               }`}
             >
-              TixStack
+              TikStack
             </span>
           </button>
 

@@ -269,7 +269,7 @@ export function SignInFlow({
               Sign in with email
             </h1>
             <p className="text-[16px] font-normal leading-[24px] text-[#807e7e]">
-              Enter your email address to get the best of TixStack
+              Enter your email address to get the best of TikStack
             </p>
           </div>
 
@@ -319,7 +319,7 @@ export function SignInFlow({
                   setEmail(e.target.value);
                   if (emailError) setEmailError(null);
                 }}
-                placeholder="e.g. alex@tixstack.com"
+                placeholder="e.g. alex@tikstack.com"
                 className="w-full min-w-0 bg-transparent text-[14px] text-[#2e2e2e] placeholder:text-[#807e7e] focus:outline-none"
               />
             </div>
@@ -341,7 +341,7 @@ export function SignInFlow({
             </button>
 
             <p className="text-center text-[14px] font-normal leading-[20px] text-[#807e7e]">
-              Not on TixStack yet?{' '}
+              Not on TikStack yet?{' '}
               <button
                 type="button"
                 onClick={onSignUp}

@@ -1,8 +1,8 @@
-# TixStack
+# TikStack
 
 **The event operating system where great events come to life.**
 
-TixStack is an all-in-one event ticketing, discovery, and management platform built in Lagos and tuned for Africa — enabling organizers to launch event pages, accept local and international payments, run 0.4s offline-ready QR check-ins, and settle payouts within 48 hours.
+TikStack is an all-in-one event ticketing, discovery, and management platform built in Lagos and tuned for Africa — enabling organizers to launch event pages, accept local and international payments, run 0.4s offline-ready QR check-ins, and settle payouts within 48 hours.
 
 > **Project Status:** Active frontend UI build. All current screens run as an interactive client-side prototype; backend APIs, persistent storage, manual Admin Console KYB/KYC verification, and payment processing (Bachs Connect) are planned for the backend phase.
 
@@ -14,7 +14,7 @@ TixStack is an all-in-one event ticketing, discovery, and management platform bu
 - **Landing Page (`#/`)**
   - Architectural grid Hero section with animated floating event/ticket cards and instant search bar.
   - Featured Events with city/category filtering and unified empty state.
-  - Organizer Toolkit Bento grid, interactive Attendee/Organizer 3-step showcase, and interactive `tixstack` CLI banner.
+  - Organizer Toolkit Bento grid, interactive Attendee/Organizer 3-step showcase, and interactive `tikstack` CLI banner.
   - Producers showcase, dual-row Testimonials marquee, collapsible FAQs, Pre-footer CTA, and parallax cascade Footer.
 - **Explore Events (`#/explore`)** — Full catalog search with category, location, price, and date filters.
 - **Event Details (`#/event/:id`)** — Ticket tiers, venue map embed, organizer profile, and ticket purchase flow.
@@ -105,4 +105,4 @@ The dev server starts at `http://localhost:5173`.
 
 ## License
 
-Private repository — © 2026 TixStack Technologies Ltd., Lagos, Nigeria.
+Private repository — © 2026 TikStack Technologies Ltd., Lagos, Nigeria.

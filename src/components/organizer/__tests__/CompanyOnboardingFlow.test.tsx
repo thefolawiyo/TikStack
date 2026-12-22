@@ -68,7 +68,7 @@ describe('Company or Agency Organizer Onboarding & Passwordless Sign In', () => 
     await user.type(screen.getByLabelText(/Business name/i), 'Apaulson Live Events');
     await user.type(screen.getByLabelText(/First name/i), 'Jimmy');
     await user.type(screen.getByLabelText(/Last name/i), 'Alex');
-    await user.type(screen.getByLabelText(/Email address/i), 'alex@tixstack.com');
+    await user.type(screen.getByLabelText(/Email address/i), 'alex@tikstack.com');
     await user.type(screen.getByLabelText(/Phone number/i), '8062419341');
     await user.click(screen.getByRole('button', { name: /Continue/i }));
 
@@ -160,7 +160,7 @@ describe('Company or Agency Organizer Onboarding & Passwordless Sign In', () => 
     render(<SignInHarness onComplete={onComplete} />);
 
     expect(screen.getByRole('heading', { name: /Sign in with email/i })).toBeInTheDocument();
-    await user.type(screen.getByLabelText(/Email address/i), 'alex@tixstack.com');
+    await user.type(screen.getByLabelText(/Email address/i), 'alex@tikstack.com');
     await user.click(screen.getByRole('button', { name: /^Sign in$/i }));
 
     expect(screen.getByRole('heading', { name: /Check your Email/i })).toBeInTheDocument();
@@ -169,7 +169,7 @@ describe('Company or Agency Organizer Onboarding & Passwordless Sign In', () => 
       clipboardData: { getData: () => '123456' },
     });
     await user.click(screen.getByRole('button', { name: /^Sign in$/i }));
-    expect(onComplete).toHaveBeenCalledWith('alex@tixstack.com');
+    expect(onComplete).toHaveBeenCalledWith('alex@tikstack.com');
   });
 
   it('surfaces validation errors loudly on Step 2 when required fields are invalid', async () => {
