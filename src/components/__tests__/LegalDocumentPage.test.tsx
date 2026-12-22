@@ -114,8 +114,8 @@ describe('LegalDocumentPage (Terms of Service, Privacy Policy, Security)', () =>
   it('wires footer legal links to #/privacy, #/terms, and #/security', () => {
     render(<FooterSection />);
 
-    expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '#/privacy');
-    expect(screen.getByRole('link', { name: 'Terms' })).toHaveAttribute('href', '#/terms');
+    expect(screen.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', '#/privacy');
+    expect(screen.getByRole('link', { name: 'Terms of Service' })).toHaveAttribute('href', '#/terms');
     expect(screen.getByRole('link', { name: 'Security' })).toHaveAttribute('href', '#/security');
   });
 

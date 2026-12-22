@@ -120,9 +120,9 @@ describe('ContactSupportPage (#/contact)', () => {
     expect(screen.getByText(/#SUP-\d{5}/)).toBeInTheDocument();
   });
 
-  it('wires Footer Contact and FaqsSection Support team links to #/contact', () => {
+  it('wires Footer Contact Support and FaqsSection Support team links to #/contact', () => {
     const { unmount } = render(<FooterSection />);
-    expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '#/contact');
+    expect(screen.getByRole('link', { name: 'Contact Support' })).toHaveAttribute('href', '#/contact');
     unmount();
 
     render(<FaqsSection />);

@@ -1,15 +1,174 @@
 import { useEffect, useRef, useState } from 'react';
 
-const FOOTER_LINKS = [
-  { label: 'Pricing', href: '#producers' },
-  { label: 'About', href: '#built-in-naija' },
-  { label: 'Contact', href: '#/contact' },
-  { label: 'Help Center', href: '#faqs', hasChevron: true },
-  { label: 'Privacy', href: '#/privacy' },
-  { label: 'Terms', href: '#/terms' },
-  { label: 'Refunds', href: '#faqs' },
-  { label: 'Security', href: '#/security' },
+interface FooterLinkItem {
+  label: string;
+  href: string;
+  isAbout?: boolean;
+}
+
+interface FooterColumn {
+  heading: string;
+  links: FooterLinkItem[];
+}
+
+const FOOTER_COLUMNS: FooterColumn[] = [
+  {
+    heading: 'Platform',
+    links: [
+      { label: 'Explore Events', href: '#/explore' },
+      { label: 'Create Event', href: '#/get-started' },
+      { label: 'Find my ticket', href: '#/contact' },
+      { label: 'TikStack Pass', href: '#toolkit' },
+      { label: 'Vendor Directory', href: '#/explore' },
+    ],
+  },
+  {
+    heading: 'Organizers',
+    links: [
+      { label: 'Create Event', href: '#/get-started' },
+      { label: 'Live Analytics', href: '#toolkit' },
+      { label: 'For Producers', href: '#producers' },
+      { label: 'For Promoters', href: '#sell-out-rooms' },
+      { label: 'For Communities', href: '#sell-out-rooms' },
+    ],
+  },
+  {
+    heading: 'Company',
+    links: [
+      { label: 'About', href: '#/about', isAbout: true },
+      { label: 'FAQs', href: '#faqs' },
+      { label: 'Contact Support', href: '#/contact' },
+      { label: 'Find my ticket', href: '#/contact' },
+    ],
+  },
+  {
+    heading: 'Legal',
+    links: [
+      { label: 'Privacy Policy', href: '#/privacy' },
+      { label: 'Terms of Service', href: '#/terms' },
+      { label: 'Refunds', href: '#/terms' },
+      { label: 'Security', href: '#/security' },
+    ],
+  },
 ];
+
+function FooterWaveCanvas() {
+  return (
+    <div
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[240px] overflow-hidden sm:h-[280px] lg:h-[310px]"
+      aria-hidden="true"
+    >
+      {/* Subtle atmospheric ember glow rising into the #141414 charcoal */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(to top, rgba(255, 111, 39, 0.56) 0%, rgba(158, 50, 11, 0.36) 42%, rgba(40, 25, 20, 0.2) 72%, rgba(20, 20, 20, 0) 100%)',
+        }}
+      />
+
+      {/* Layer 1: Deep burnt ember back wave ribbon */}
+      <div className="animate-hero-wave-3 absolute inset-y-0 left-0 flex w-[200%] blur-[18px]">
+        <svg
+          viewBox="0 0 1440 310"
+          preserveAspectRatio="none"
+          className="h-full w-1/2 shrink-0"
+          fill="none"
+        >
+          <defs>
+            <linearGradient id="footerWaveGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#3d1e14" stopOpacity="0.85" />
+              <stop offset="38%" stopColor="#9e320b" stopOpacity="0.94" />
+              <stop offset="72%" stopColor="#ff5200" stopOpacity="1" />
+              <stop offset="100%" stopColor="#ff8b4d" stopOpacity="1" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,122 C240,192 480,192 720,122 C960,52 1200,52 1440,122 L1440,310 L0,310 Z"
+            fill="url(#footerWaveGrad1)"
+          />
+        </svg>
+        <svg
+          viewBox="0 0 1440 310"
+          preserveAspectRatio="none"
+          className="h-full w-1/2 shrink-0"
+          fill="none"
+        >
+          <path
+            d="M0,122 C240,192 480,192 720,122 C960,52 1200,52 1440,122 L1440,310 L0,310 Z"
+            fill="url(#footerWaveGrad1)"
+          />
+        </svg>
+      </div>
+
+      {/* Layer 2: Counter-drifting vibrant TikStack orange ribbon */}
+      <div className="animate-hero-wave-2 absolute inset-y-0 left-0 flex w-[200%] blur-[12px]">
+        <svg
+          viewBox="0 0 1440 310"
+          preserveAspectRatio="none"
+          className="h-full w-1/2 shrink-0"
+          fill="none"
+        >
+          <defs>
+            <linearGradient id="footerWaveGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#ff5200" stopOpacity="0.92" />
+              <stop offset="52%" stopColor="#ff8b4d" stopOpacity="0.96" />
+              <stop offset="100%" stopColor="#ffb288" stopOpacity="1" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,178 C260,114 520,114 720,178 C920,242 1180,242 1440,178 L1440,310 L0,310 Z"
+            fill="url(#footerWaveGrad2)"
+          />
+        </svg>
+        <svg
+          viewBox="0 0 1440 310"
+          preserveAspectRatio="none"
+          className="h-full w-1/2 shrink-0"
+          fill="none"
+        >
+          <path
+            d="M0,178 C260,114 520,114 720,178 C920,242 1180,242 1440,178 L1440,310 L0,310 Z"
+            fill="url(#footerWaveGrad2)"
+          />
+        </svg>
+      </div>
+
+      {/* Layer 3: Foreground luminous peach-horizon crest */}
+      <div className="animate-hero-wave-1 absolute inset-y-0 left-0 flex w-[200%] blur-[8px]">
+        <svg
+          viewBox="0 0 1440 310"
+          preserveAspectRatio="none"
+          className="h-full w-1/2 shrink-0"
+          fill="none"
+        >
+          <defs>
+            <linearGradient id="footerWaveGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#ff9f6a" stopOpacity="0.9" />
+              <stop offset="48%" stopColor="#ffd9c2" stopOpacity="0.97" />
+              <stop offset="100%" stopColor="#ffe5d6" stopOpacity="1" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0,226 C220,268 500,184 720,226 C940,268 1220,184 1440,226 L1440,310 L0,310 Z"
+            fill="url(#footerWaveGrad3)"
+          />
+        </svg>
+        <svg
+          viewBox="0 0 1440 310"
+          preserveAspectRatio="none"
+          className="h-full w-1/2 shrink-0"
+          fill="none"
+        >
+          <path
+            d="M0,226 C220,268 500,184 720,226 C940,268 1220,184 1440,226 L1440,310 L0,310 Z"
+            fill="url(#footerWaveGrad3)"
+          />
+        </svg>
+      </div>
+    </div>
+  );
+}
 
 interface FooterSectionProps {
   onNavigateAbout?: () => void;
@@ -19,7 +178,6 @@ export function FooterSection({ onNavigateAbout }: FooterSectionProps = {}) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const [inView, setInView] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
 
   const wrapperRef = useRef<HTMLDivElement>(null);
 
@@ -27,10 +185,11 @@ export function FooterSection({ onNavigateAbout }: FooterSectionProps = {}) {
     const el = wrapperRef.current;
     if (!el) return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
       setInView(true);
-      setScrollProgress(1);
       return;
     }
 
@@ -44,33 +203,7 @@ export function FooterSection({ onNavigateAbout }: FooterSectionProps = {}) {
     );
     observer.observe(el);
 
-    let rafId = 0;
-    const updateParallax = () => {
-      rafId = 0;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-      // 0 when footer top hits bottom of viewport, 1 when footer has scrolled well into view
-      const raw = (vh - rect.top) / Math.min(vh * 0.85, rect.height || vh);
-      const clamped = Math.max(0, Math.min(1, raw));
-      setScrollProgress(clamped);
-    };
-
-    const onScroll = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(updateParallax);
-      }
-    };
-
-    updateParallax();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
+    return () => observer.disconnect();
   }, []);
 
   const handleSubscribe = (e: React.FormEvent) => {
@@ -80,173 +213,163 @@ export function FooterSection({ onNavigateAbout }: FooterSectionProps = {}) {
     setEmail('');
   };
 
-  // Multi-layer parallax on the giant TikStack watermark
-  const watermarkY = (1 - scrollProgress) * -72;
-  const watermarkScale = 0.96 + scrollProgress * 0.04;
+  const handleBackToTop = () => {
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+  };
 
   return (
-    <div ref={wrapperRef} className="relative z-20 -mt-8 bg-[#2e2e2e]">
+    <div ref={wrapperRef} className="relative z-20 -mt-8 bg-[#141414]">
       <footer
         id="footer"
-        className="relative overflow-hidden bg-[#2e2e2e] text-white"
+        className="relative min-h-[768px] overflow-hidden bg-[#141414] text-white"
       >
-        {/* Giant "TikStack" Watermark SVG with independent depth parallax */}
-        <div
-          className="pointer-events-none mx-auto max-w-[1200px] px-6 pt-0 will-change-transform"
-          style={{
-            transform: `translate3d(0, ${watermarkY.toFixed(1)}px, 0) scale(${watermarkScale.toFixed(4)})`,
-          }}
-        >
-          <svg
-            viewBox="0 0 1200 350"
-            className="block h-auto w-full select-none overflow-visible"
-            role="img"
-            aria-label="TikStack"
-          >
-            <text
-              x="600"
-              y="295"
-              textAnchor="middle"
-              fill="#474646"
-              opacity="0.4"
-              style={{
-                fontFamily: "'Instrument Serif', Georgia, serif",
-                fontSize: '345px',
-                letterSpacing: '-0.02em',
-              }}
-            >
-              TikStack
-            </text>
-          </svg>
-        </div>
+        <FooterWaveCanvas />
 
-        {/* Newsletter & Socials Block with Staggered Cascade Entrance (Figma 70:750) */}
-        <div className="relative z-10 mx-auto mt-10 flex max-w-[680px] flex-col items-center gap-10 px-6 text-center">
-          <p
-            className={`text-[16px] leading-[24px] text-white transition-all duration-700 ease-out ${
+        <div className="relative z-10 mx-auto max-w-[1440px] px-6 pb-[260px] pt-[76px] sm:px-10 sm:pb-[290px] lg:px-[96px] lg:pb-[320px]">
+          {/* Top 5-Column Grid (Figma 526:8389) */}
+          <div
+            className={`grid grid-cols-1 gap-10 transition-all duration-700 ease-out sm:grid-cols-2 lg:grid-cols-[295px_repeat(4,minmax(0,1fr))] lg:gap-[36px] ${
               inView ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
             }`}
-            style={{ transitionDelay: '40ms' }}
           >
-            Built in Lagos. Tuned for Africa. The ticketing and event platform for the moments the
-            continent never forgets.
-          </p>
-
-          {/* Email Subscription Form */}
-          <form
-            onSubmit={handleSubscribe}
-            className={`flex h-[60px] w-full items-center justify-between rounded-[16px] border-[0.5px] border-[#e7e5e5] bg-white pl-6 pr-[7px] transition-all duration-700 ease-out ${
-              inView ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-            }`}
-            style={{ transitionDelay: '150ms' }}
-          >
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                if (subscribed) setSubscribed(false);
-              }}
-              placeholder="Your email address"
-              aria-label="Your email address"
-              className="w-full bg-transparent pr-3 text-[14px] leading-[20px] text-[#2e2e2e] placeholder:text-[#807e7e] focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="btn-jambo-interactive flex h-[46px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[15px] bg-[#2e2e2e] px-[18px] text-[14px] font-semibold leading-[20px] text-white hover:bg-[#1f1f1f]"
-            >
-              <span>{subscribed ? 'Subscribed' : 'Subscribe'}</span>
-              <img src="/assets/b9518.svg" alt="" className="size-4" />
-            </button>
-          </form>
-
-          {subscribed && (
-            <p className="-mt-6 text-[13px] text-[#16a571]">
-              You&apos;re on the list! Watch your inbox for upcoming Lagos &amp; global drops.
-            </p>
-          )}
-
-          {/* Connect With Us */}
-          <div
-            className={`flex flex-col items-center gap-4 transition-all duration-700 ease-out ${
-              inView ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-            }`}
-            style={{ transitionDelay: '260ms' }}
-          >
-            <p className="text-[16px] font-medium leading-[24px] text-[#807e7e]">
-              Connect with us:
-            </p>
-            <div className="flex items-center gap-4">
-              <a
-                href="https://x.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="TikStack on X"
-                className="flex size-11 items-center justify-center rounded-[12px] border border-[#4a4a4a] bg-[#383838] transition-colors hover:border-[#807e7e]"
-              >
-                <img src="/assets/baeb6.svg" alt="" className="size-5" />
+            {/* Column 1: Brand Wordmark, Description, Newsletter & Socials */}
+            <div className="flex flex-col items-start sm:col-span-2 lg:col-span-1">
+              <a href="#/" className="inline-flex items-center gap-[10px]">
+                <span className="relative flex size-[32px] items-center justify-center rounded-[12px] bg-[#ff5200] font-serif-brand text-[19px] leading-[19px] text-white shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.25)]">
+                  T
+                </span>
+                <span className="font-serif-brand text-[22px] leading-[28px] tracking-[-0.44px] text-white">
+                  TikStack
+                </span>
               </a>
-              <a
-                href="https://instagram.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="TikStack on Instagram"
-                className="flex size-11 items-center justify-center rounded-[12px] border border-[#4a4a4a] bg-[#383838] transition-colors hover:border-[#807e7e]"
-              >
-                <img src="/assets/0f7a2.svg" alt="" className="size-5" />
-              </a>
-              <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="TikStack on YouTube"
-                className="flex size-11 items-center justify-center rounded-[12px] border border-[#4a4a4a] bg-[#383838] transition-colors hover:border-[#807e7e]"
-              >
-                <img src="/assets/9d03e.svg" alt="" className="size-5" />
-              </a>
-            </div>
-          </div>
-        </div>
 
-        {/* Bottom Legal & Navigation Row (Figma 71:888) */}
-        <div
-          className={`relative z-10 mx-auto mt-20 max-w-[1440px] px-6 pb-20 transition-all duration-700 ease-out lg:px-[120px] ${
-            inView ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
-          }`}
-          style={{ transitionDelay: '360ms' }}
-        >
-          <img src="/assets/f579f.svg" alt="" className="mb-10 w-full" />
-          <div className="flex flex-col items-center justify-between gap-6 lg:flex-row">
-            <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 sm:gap-x-8">
-              {FOOTER_LINKS.map((link) =>
-                link.label === 'About' && onNavigateAbout ? (
-                  <button
-                    key={link.label}
-                    type="button"
-                    onClick={onNavigateAbout}
-                    className="flex min-h-[44px] cursor-pointer items-center gap-2 py-2.5 text-[14px] font-medium leading-[20px] text-[#807e7e] transition-colors hover:text-white"
-                  >
-                    <span>{link.label}</span>
-                  </button>
-                ) : (
-                  <a
-                    key={link.label}
-                    href={link.href}
-                    className="flex min-h-[44px] items-center gap-2 py-2.5 text-[14px] font-medium leading-[20px] text-[#807e7e] transition-colors hover:text-white"
-                  >
-                    <span>{link.label}</span>
-                    {link.hasChevron && (
-                      <img src="/assets/ce1e2.svg" alt="" className="size-4 opacity-70" />
-                    )}
-                  </a>
-                ),
+              <p className="mt-[14px] max-w-[306px] text-[14px] font-normal leading-[22.4px] text-[#a8a6a6]">
+                Built in Lagos. Tuned for Africa. The ticketing and event operating system for the
+                moments the continent never forgets.
+              </p>
+
+              {/* Inline Glass Newsletter Form */}
+              <form
+                onSubmit={handleSubscribe}
+                className="mt-[20px] flex w-full max-w-[340px] items-center gap-[6px] rounded-[16px] border border-white/[0.16] bg-white/[0.08] p-[5px] transition-colors focus-within:border-white/35 lg:max-w-[295px]"
+              >
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (subscribed) setSubscribed(false);
+                  }}
+                  placeholder="Your email address"
+                  aria-label="Your email address"
+                  className="h-[36px] min-w-0 flex-1 bg-transparent px-[10px] text-[13.5px] font-normal text-white placeholder:text-white/55 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="btn-jambo-primary flex h-[38px] shrink-0 cursor-pointer items-center justify-center gap-[8px] rounded-[15px] px-[15px] text-[14px] font-medium tracking-[-0.14px] text-white"
+                >
+                  <span>{subscribed ? 'Subscribed' : 'Subscribe'}</span>
+                  <img src="/assets/b9518.svg" alt="" className="size-[13px]" />
+                </button>
+              </form>
+
+              {subscribed && (
+                <p role="status" className="mt-2 text-[12px] text-[#ffaa80]">
+                  You&apos;re on the list for upcoming drops and event updates.
+                </p>
               )}
-            </nav>
 
-            <p className="text-[14px] font-medium leading-[20px] text-[#807e7e]">
-              © 2026 TikStack Technologies Ltd. Lagos, Nigeria.
-            </p>
+              {/* Social Links: Instagram, X, YouTube (Figma 526:8408) */}
+              <div className="mt-[18px] flex items-center gap-[10px]">
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="TikStack on Instagram"
+                  className="flex size-[38px] items-center justify-center rounded-[12px] border border-[#4a4a4a] bg-[#383838] transition-colors hover:border-[#807e7e]"
+                >
+                  <img src="/assets/0f7a2.svg" alt="" className="size-5" />
+                </a>
+                <a
+                  href="https://x.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="TikStack on X"
+                  className="flex size-[38px] items-center justify-center rounded-[12px] border border-[#4a4a4a] bg-[#383838] transition-colors hover:border-[#807e7e]"
+                >
+                  <img src="/assets/baeb6.svg" alt="" className="size-[18px]" />
+                </a>
+                <a
+                  href="https://youtube.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="TikStack on YouTube"
+                  className="flex size-[38px] items-center justify-center rounded-[12px] border border-[#4a4a4a] bg-[#383838] transition-colors hover:border-[#807e7e]"
+                >
+                  <img src="/assets/9d03e.svg" alt="" className="size-5" />
+                </a>
+              </div>
+            </div>
+
+            {/* Columns 2–5: Platform, Organizers, Company, Legal */}
+            {FOOTER_COLUMNS.map((column) => (
+              <div key={column.heading} className="flex flex-col items-start">
+                <h4 className="text-[13px] font-semibold leading-[19.5px] text-white">
+                  {column.heading}
+                </h4>
+                <ul className="mt-[14px] flex flex-col gap-[10px]">
+                  {column.links.map((link) => (
+                    <li key={`${column.heading}-${link.label}`}>
+                      {link.isAbout && onNavigateAbout ? (
+                        <button
+                          type="button"
+                          onClick={onNavigateAbout}
+                          className="cursor-pointer text-[14px] font-normal leading-[24px] text-[#a8a6a6] transition-colors hover:text-white"
+                        >
+                          {link.label}
+                        </button>
+                      ) : (
+                        <a
+                          href={link.href}
+                          className="text-[14px] font-normal leading-[24px] text-[#a8a6a6] transition-colors hover:text-white"
+                        >
+                          {link.label}
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          {/* Bottom Divider, Copyright & Back to Top (Figma 526:8468) */}
+          <div
+            className={`mt-[72px] border-t border-white/[0.14] pt-[24px] transition-all duration-700 ease-out lg:mt-[88px] ${
+              inView ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+            }`}
+            style={{ transitionDelay: '160ms' }}
+          >
+            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+              <p className="text-[13px] font-normal leading-[19.5px] text-[#a8a6a6]">
+                © 2026 TikStack Technologies Ltd. Lagos, Nigeria.
+              </p>
+
+              <button
+                type="button"
+                onClick={handleBackToTop}
+                className="inline-flex cursor-pointer items-center gap-1 text-[13px] font-medium leading-[19.5px] text-white transition-opacity hover:opacity-80"
+              >
+                <span>Back to top ↑</span>
+              </button>
+            </div>
           </div>
         </div>
       </footer>
