@@ -27,7 +27,6 @@ function loadDraft(): CompanyOnboardingData {
     return {
       ...INITIAL_COMPANY_ONBOARDING_DATA,
       ...parsed,
-      password: '',
       cacStatusReport: null,
       personalIdDocument: null,
     };
@@ -50,7 +49,6 @@ export function CompanyOnboardingFlow({
 
   useEffect(() => {
     const {
-      password: _password,
       cacStatusReport: _cac,
       personalIdDocument: _idDoc,
       ...safeDraft
@@ -104,9 +102,11 @@ export function CompanyOnboardingFlow({
         onChange={patchData}
         onBack={() => onNavigateStep('verify-email')}
         onSubmit={() => onNavigateStep('submitted')}
+        onSkip={() => onNavigateStep('account-created')}
       />
-      {step === 'submitted' && (
+      {(step === 'submitted' || step === 'account-created') && (
         <VerificationSubmittedModal
+          variant={step}
           businessName={data.businessName.trim() || undefined}
           onGoToDashboard={handleComplete}
         />

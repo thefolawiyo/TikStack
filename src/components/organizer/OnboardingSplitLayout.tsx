@@ -5,6 +5,7 @@ interface OnboardingSplitLayoutProps {
   imageSrc: string;
   imageAlt: string;
   maxFormWidthClass?: string;
+  footer?: ReactNode;
   children: ReactNode;
 }
 
@@ -13,12 +14,13 @@ export function OnboardingSplitLayout({
   imageSrc,
   imageAlt,
   maxFormWidthClass = 'max-w-[500px]',
+  footer,
   children,
 }: OnboardingSplitLayoutProps) {
   return (
     <div className="grid min-h-screen w-full grid-cols-1 bg-white lg:grid-cols-2">
       {/* Left Column: Form Area */}
-      <div className="flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-16 xl:pl-[120px] xl:pr-12">
+      <div className="relative flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-16 xl:pl-[120px] xl:pr-12">
         <div className={`mx-auto w-full ${maxFormWidthClass} lg:mx-0`}>
           {/* Back Button */}
           <button
@@ -31,6 +33,12 @@ export function OnboardingSplitLayout({
           </button>
 
           <div className="mt-8">{children}</div>
+
+          {footer && (
+            <div className="mt-12 lg:pointer-events-auto lg:absolute lg:bottom-10 lg:left-16 lg:right-12 lg:mt-0 xl:left-[120px]">
+              <div className={`mx-auto w-full ${maxFormWidthClass} lg:mx-0`}>{footer}</div>
+            </div>
+          )}
         </div>
       </div>
 

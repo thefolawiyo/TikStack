@@ -20,7 +20,6 @@ interface FieldErrors {
   lastName?: string;
   email?: string;
   phoneNumber?: string;
-  password?: string;
 }
 
 export function AccountDetailsStep({
@@ -29,7 +28,6 @@ export function AccountDetailsStep({
   onBack,
   onContinue,
 }: AccountDetailsStepProps) {
-  const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
 
   const clearError = (key: keyof FieldErrors) => {
@@ -57,9 +55,6 @@ export function AccountDetailsStep({
     const digitsOnly = data.phoneNumber.replace(/\D/g, '');
     if (digitsOnly.length < 7) {
       nextErrors.phoneNumber = 'Please enter a valid phone number.';
-    }
-    if (data.password.length < 8) {
-      nextErrors.password = 'Password must be at least 8 characters.';
     }
 
     if (Object.keys(nextErrors).length > 0) {
@@ -263,7 +258,7 @@ export function AccountDetailsStep({
                     onChange({ lastName: e.target.value });
                     clearError('lastName');
                   }}
-                  placeholder="e.g. Lawanson"
+                  placeholder="e.g. Alex"
                   className="w-full min-w-0 bg-transparent text-[14px] text-[#2e2e2e] placeholder:text-[#807e7e] focus:outline-none"
                 />
               </div>
@@ -320,7 +315,7 @@ export function AccountDetailsStep({
                   onChange({ email: e.target.value });
                   clearError('email');
                 }}
-                placeholder="e.g. jimmy@apaulsonlive.com"
+                placeholder="e.g. alex@tixstack.com"
                 className="w-full min-w-0 bg-transparent text-[14px] text-[#2e2e2e] placeholder:text-[#807e7e] focus:outline-none"
               />
             </div>
@@ -372,130 +367,37 @@ export function AccountDetailsStep({
               </p>
             )}
           </div>
-
-          {/* Password */}
-          <div className="flex flex-col gap-1.5">
-            <label
-              htmlFor="agency-password"
-              className="text-[14px] font-medium leading-[20px] text-[#2e2e2e]"
-            >
-              Password
-            </label>
-            <div
-              className={`flex h-[48px] items-center gap-2 rounded-[12px] border bg-white px-3 transition-colors focus-within:border-[#ff5200] ${
-                errors.password ? 'border-[#d80027]' : 'border-[#d4d2d2]'
-              }`}
-            >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-                className="shrink-0 text-[#807e7e]"
-              >
-                <path
-                  d="M6 10V8C6 4.69 7 2 12 2C17 2 18 4.69 18 8V10"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <rect
-                  x="3"
-                  y="10"
-                  width="18"
-                  height="12"
-                  rx="4"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                />
-                <circle cx="12" cy="16" r="1.5" fill="currentColor" />
-              </svg>
-              <input
-                id="agency-password"
-                type={showPassword ? 'text' : 'password'}
-                value={data.password}
-                onChange={(e) => {
-                  onChange({ password: e.target.value });
-                  clearError('password');
-                }}
-                placeholder="Minimum 8 characters"
-                className="w-full min-w-0 bg-transparent text-[14px] text-[#2e2e2e] placeholder:text-[#807e7e] focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#807e7e] transition-colors hover:text-[#2e2e2e]"
-              >
-                {showPassword ? (
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M15.58 12C15.58 13.98 13.98 15.58 12 15.58C10.02 15.58 8.42 13.98 8.42 12C8.42 10.02 10.02 8.42 12 8.42C13.98 8.42 15.58 10.02 15.58 12Z"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M12 20.27C15.53 20.27 18.82 18.19 21.11 14.59C22.01 13.18 22.01 10.81 21.11 9.4C18.82 5.8 15.53 3.72 12 3.72C8.47 3.72 5.18 5.8 2.89 9.4C1.99 10.81 1.99 13.18 2.89 14.59C5.18 18.19 8.47 20.27 12 20.27Z"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                ) : (
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M14.53 9.47L9.47 14.53C8.82 13.88 8.42 12.99 8.42 12C8.42 10.02 10.02 8.42 12 8.42C12.99 8.42 13.88 8.82 14.53 9.47Z"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M17.82 5.77C16.07 4.45 14.07 3.73 12 3.73C8.47 3.73 5.18 5.81 2.89 9.41C1.99 10.82 1.99 13.19 2.89 14.6C3.68 15.84 4.6 16.91 5.6 17.77"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M8.42 19.53C9.56 20.01 10.77 20.27 12 20.27C15.53 20.27 18.82 18.19 21.11 14.59C22.01 13.18 22.01 10.81 21.11 9.4C20.78 8.88 20.42 8.39 20.05 7.93"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M22 2L2 22"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                )}
-              </button>
-            </div>
-            {errors.password && (
-              <p role="alert" className="text-[12px] text-[#d80027]">
-                {errors.password}
-              </p>
-            )}
-          </div>
         </div>
 
-        {/* Continue CTA */}
-        <button
-          type="submit"
-          className="btn-jambo-primary flex h-[46px] w-full cursor-pointer items-center justify-center gap-3 rounded-[15px] px-[18px] text-[15px] font-semibold leading-[20px] text-white"
-        >
-          <span>Continue</span>
-          <img src="/assets/b9518.svg" alt="" className="size-4" />
-        </button>
+        {/* Continue CTA & Legal */}
+        <div className="flex flex-col gap-5">
+          <button
+            type="submit"
+            className="btn-jambo-primary flex h-[46px] w-full cursor-pointer items-center justify-center gap-3 rounded-[15px] px-[18px] text-[15px] font-semibold leading-[20px] text-white"
+          >
+            <span>Continue</span>
+            <img src="/assets/b9518.svg" alt="" className="size-4" />
+          </button>
+
+          <p className="text-center text-[13px] font-normal leading-[20px] text-[#807e7e]">
+            By continuing, you agree to our{' '}
+            <a
+              href="#/terms"
+              onClick={(e) => e.preventDefault()}
+              className="font-medium text-[#ff5200] transition-opacity hover:underline"
+            >
+              Terms of Service
+            </a>{' '}
+            and acknowledge our{' '}
+            <a
+              href="#/cookie-policy"
+              className="font-medium text-[#ff5200] transition-opacity hover:underline"
+            >
+              Privacy Policy
+            </a>
+            .
+          </p>
+        </div>
       </form>
     </OnboardingSplitLayout>
   );

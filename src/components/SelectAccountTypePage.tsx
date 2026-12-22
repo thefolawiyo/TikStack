@@ -54,9 +54,9 @@ export function SelectAccountTypePage({
 
   return (
     <div className="grid min-h-screen w-full grid-cols-1 bg-white lg:grid-cols-2">
-      {/* Left Column: Account Type Selection (Figma 290:2001) */}
-      <div className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-20 xl:pl-[120px] xl:pr-16">
-        <div className="mx-auto w-full max-w-[580px] lg:mx-0">
+      {/* Left Column: Account Type Selection (Figma 492:952 & 355:2175) */}
+      <div className="flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-16 xl:pl-[120px] xl:pr-12">
+        <div className="mx-auto w-full max-w-[500px] lg:mx-0">
           {/* Back Button */}
           <button
             type="button"
@@ -91,24 +91,13 @@ export function SelectAccountTypePage({
                     setContinued(false);
                   }}
                   aria-pressed={isSelected}
-                  className={`flex w-full cursor-pointer flex-col items-start gap-6 rounded-[15px] px-6 py-5 text-left transition-all ${
+                  className={`flex w-full cursor-pointer flex-col items-start gap-5 rounded-[15px] px-6 py-5 text-left transition-all ${
                     isSelected
-                      ? 'border border-[#ff5200] bg-[#fff8f5]'
+                      ? 'border border-[#ff5200] bg-white'
                       : 'border-[0.5px] border-[#e7e5e5] bg-white hover:border-[#d4d2d2] hover:bg-[#fafafa]'
                   }`}
                 >
-                  <div className="flex w-full items-center justify-between">
-                    <img src={option.icon} alt="" className="size-6 shrink-0" />
-                    <span
-                      className={`flex size-5 items-center justify-center rounded-full border transition-colors ${
-                        isSelected
-                          ? 'border-[#ff5200] bg-[#ff5200]'
-                          : 'border-[#d4d2d2] bg-white'
-                      }`}
-                    >
-                      {isSelected && <span className="size-2 rounded-full bg-white" />}
-                    </span>
-                  </div>
+                  <img src={option.icon} alt="" className="size-6 shrink-0" />
 
                   <div className="flex flex-col gap-2">
                     <span className="text-[16px] font-semibold leading-[24px] text-[#2e2e2e]">
@@ -150,12 +139,12 @@ export function SelectAccountTypePage({
               <img src="/assets/b9518.svg" alt="" className="size-4" />
             </button>
 
-            <p className="text-center text-[14px] leading-[20px] text-[#807e7e]">
+            <p className="text-center text-[14px] font-normal leading-[20px] text-[#807e7e]">
               Already have an account?{' '}
               <button
                 type="button"
                 onClick={onSignIn}
-                className="inline-flex min-h-[44px] cursor-pointer items-center px-1.5 text-[16px] font-semibold leading-[24px] text-[#ff5200] hover:underline"
+                className="cursor-pointer font-semibold text-[#ff5200] transition-opacity hover:underline"
               >
                 Sign in
               </button>

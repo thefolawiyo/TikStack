@@ -3,7 +3,8 @@ export type AgencyOnboardingStep =
   | 'events'
   | 'verify-email'
   | 'verify-company'
-  | 'submitted';
+  | 'submitted'
+  | 'account-created';
 
 export interface UploadedDocumentMeta {
   name: string;
@@ -18,7 +19,6 @@ export interface CompanyOnboardingData {
   email: string;
   dialCode: string;
   phoneNumber: string;
-  password: string;
   eventType: string;
   typicalAudience: string;
   hostingFrequency: string;
@@ -36,7 +36,6 @@ export const INITIAL_COMPANY_ONBOARDING_DATA: CompanyOnboardingData = {
   email: '',
   dialCode: '+234',
   phoneNumber: '',
-  password: '',
   eventType: 'Concerts & Festivals',
   typicalAudience: '100 - 500 guests',
   hostingFrequency: 'Monthly',

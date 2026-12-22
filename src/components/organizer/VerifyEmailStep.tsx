@@ -124,16 +124,15 @@ export function VerifyEmailStep({
       imageSrc="/assets/97a51.png"
       imageAlt="Crowd enjoying a live concert under stage lights"
     >
-      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-10">
+      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-8">
         {/* Heading */}
         <div className="flex flex-col gap-2">
           <h1 className="font-display text-[28px] font-semibold leading-[36px] tracking-[-0.02em] text-[#2e2e2e] sm:text-[32px] sm:leading-[40px]">
             Verify Email
           </h1>
           <p className="text-[16px] font-normal leading-[24px] text-[#807e7e]">
-            Enter the 6-digit code we sent to{' '}
-            <span className="font-medium text-[#2e2e2e]">{email || 'your email'}</span> to activate
-            your workspace.
+            Enter the 6-digit code we sent to your email to activate your account. If you
+            don&apos;t find the email in your inbox, please check your spam folder.
           </p>
         </div>
 
@@ -155,9 +154,12 @@ export function VerifyEmailStep({
                 onChange={(e) => handleChange(index, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(index, e)}
                 onPaste={handlePaste}
-                className={`aspect-square w-full rounded-[12px] border bg-white text-center font-display text-[22px] font-semibold text-[#2e2e2e] transition-colors focus:border-[#ff5200] focus:outline-none ${
-                  error ? 'border-[#d80027]' : digit ? 'border-[#2e2e2e]' : 'border-[#d4d2d2]'
-                }`}
+                className={`h-[56px] w-full rounded-[12px] border bg-white text-center font-display text-[22px] font-semibold text-[#2e2e2e] transition-colors focus:border-[#ff5200] focus:outline-none sm:h-[68px] sm:text-[24px] ${error
+                  ? 'border-[#d80027]'
+                  : digit
+                    ? 'border-[#ff5200]/60 bg-[#fffaf7]'
+                    : 'border-[#d4d2d2]'
+                  }`}
               />
             ))}
           </div>
@@ -173,27 +175,28 @@ export function VerifyEmailStep({
           )}
         </div>
 
-        {/* Verify CTA */}
-        <button
-          type="submit"
-          className="btn-jambo-primary flex h-[46px] w-full cursor-pointer items-center justify-center gap-3 rounded-[15px] px-[18px] text-[15px] font-semibold leading-[20px] text-white"
-        >
-          <span>Verify</span>
-          <img src="/assets/b9518.svg" alt="" className="size-4" />
-        </button>
-
-        {/* Resend Link */}
-        <p className="text-center text-[15px] leading-[20px] text-[#807e7e]">
-          Didn&apos;t receive a code?{' '}
+        {/* Verify CTA + Resend Link */}
+        <div className="flex flex-col items-center gap-6">
           <button
-            type="button"
-            onClick={handleResend}
-            disabled={cooldown > 0}
-            className="cursor-pointer font-semibold leading-[24px] text-[#ff5200] transition-opacity hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+            type="submit"
+            className="btn-jambo-primary flex h-[46px] w-full cursor-pointer items-center justify-center gap-3 rounded-[15px] px-[18px] text-[15px] font-semibold leading-[20px] text-white"
           >
-            {cooldown > 0 ? `Resend code (${cooldown}s)` : 'Resend code'}
+            <span>Verify</span>
+            <img src="/assets/b9518.svg" alt="" className="size-4" />
           </button>
-        </p>
+
+          <p className="text-center text-[14px] font-normal leading-[20px] text-[#807e7e]">
+            Didn&apos;t receive a code?{' '}
+            <button
+              type="button"
+              onClick={handleResend}
+              disabled={cooldown > 0}
+              className="cursor-pointer font-semibold text-[#ff5200] transition-opacity hover:underline disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {cooldown > 0 ? `Resend code (${cooldown}s)` : 'Resend code'}
+            </button>
+          </p>
+        </div>
       </form>
     </OnboardingSplitLayout>
   );

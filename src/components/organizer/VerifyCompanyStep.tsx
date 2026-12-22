@@ -14,6 +14,7 @@ interface VerifyCompanyStepProps {
   onChange: (patch: Partial<CompanyOnboardingData>) => void;
   onBack: () => void;
   onSubmit: () => void;
+  onSkip: () => void;
 }
 
 interface VerificationErrors {
@@ -311,6 +312,7 @@ export function VerifyCompanyStep({
   onChange,
   onBack,
   onSubmit,
+  onSkip,
 }: VerifyCompanyStepProps) {
   const [errors, setErrors] = useState<VerificationErrors>({});
 
@@ -519,14 +521,27 @@ export function VerifyCompanyStep({
           />
         </div>
 
-        {/* Continue CTA */}
-        <button
-          type="submit"
-          className="btn-jambo-primary flex h-[46px] w-full cursor-pointer items-center justify-center gap-3 rounded-[15px] px-[18px] text-[15px] font-semibold leading-[20px] text-white"
-        >
-          <span>Continue</span>
-          <img src="/assets/b9518.svg" alt="" className="size-4" />
-        </button>
+        {/* Continue CTA & Skip option */}
+        <div className="flex flex-col gap-5">
+          <button
+            type="submit"
+            className="btn-jambo-primary flex h-[46px] w-full cursor-pointer items-center justify-center gap-3 rounded-[15px] px-[18px] text-[15px] font-semibold leading-[20px] text-white"
+          >
+            <span>Continue</span>
+            <img src="/assets/b9518.svg" alt="" className="size-4" />
+          </button>
+
+          <p className="text-center text-[14px] font-normal leading-[20px] text-[#807e7e]">
+            Prefer to do this later?{' '}
+            <button
+              type="button"
+              onClick={onSkip}
+              className="cursor-pointer font-semibold text-[#ff5200] transition-opacity hover:underline"
+            >
+              Skip for now
+            </button>
+          </p>
+        </div>
       </form>
     </OnboardingSplitLayout>
   );
