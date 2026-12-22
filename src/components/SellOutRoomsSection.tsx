@@ -27,7 +27,7 @@ export function SellOutRoomsSection({ onOpenCreateModal }: SellOutRoomsSectionPr
           {/* Left Column: Editorial Headline + Subtitle + CTA (Figma 516:7697) */}
           <div className="flex flex-col items-start gap-6">
             <div className="flex flex-col gap-2">
-              <h2 className="font-display text-[36px] font-semibold leading-[1.2] tracking-[-0.01em] text-[#2e2e2e] sm:text-[48px] sm:leading-[64px]">
+              <h2 className="font-display text-[36px] font-bold leading-[1.15] tracking-[-0.01em] text-[#2e2e2e] sm:text-[48px] sm:leading-[56px]">
                 Sell out every room, wherever your audience is.
               </h2>
               <p className="text-[16px] font-normal leading-[24px] text-[#807e7e]">
