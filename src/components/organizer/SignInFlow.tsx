@@ -239,14 +239,13 @@ export function SignInFlow({
       By continuing, you agree to our{' '}
       <a
         href="#/terms"
-        onClick={(e) => e.preventDefault()}
         className="font-medium text-[#ff5200] transition-opacity hover:underline"
       >
         Terms of Service
       </a>{' '}
       and acknowledge our{' '}
       <a
-        href="#/cookie-policy"
+        href="#/privacy"
         className="font-medium text-[#ff5200] transition-opacity hover:underline"
       >
         Privacy Policy

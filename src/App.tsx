@@ -19,6 +19,9 @@ import { SignInFlow, type SignInStep } from './components/organizer/SignInFlow';
 import type { AgencyOnboardingStep } from './types/organizerOnboarding';
 import { AboutPage } from './components/AboutPage';
 import { CookiePolicyPage } from './components/CookiePolicyPage';
+import { LegalDocumentPage } from './components/LegalDocumentPage';
+import { ContactSupportPage } from './components/ContactSupportPage';
+import { LEGAL_DOCUMENTS } from './data/legalData';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { ActionModal, TicketModal } from './components/Modals';
 import {
@@ -37,7 +40,11 @@ type PageRoute =
   | 'agency-onboarding'
   | 'sign-in'
   | 'about'
-  | 'cookie-policy';
+  | 'cookie-policy'
+  | 'terms'
+  | 'privacy'
+  | 'security'
+  | 'contact';
 
 const AGENCY_STEP_HASHES: Record<AgencyOnboardingStep, string> = {
   account: '#/onboarding/agency/account',
@@ -89,6 +96,18 @@ function getInitialRoute(): {
   if (hash === '#/cookie-policy') {
     return { page: 'cookie-policy', event: null, agencyStep: 'account', signInStep: 'email' };
   }
+  if (hash === '#/terms') {
+    return { page: 'terms', event: null, agencyStep: 'account', signInStep: 'email' };
+  }
+  if (hash === '#/privacy') {
+    return { page: 'privacy', event: null, agencyStep: 'account', signInStep: 'email' };
+  }
+  if (hash === '#/security') {
+    return { page: 'security', event: null, agencyStep: 'account', signInStep: 'email' };
+  }
+  if (hash === '#/contact') {
+    return { page: 'contact', event: null, agencyStep: 'account', signInStep: 'email' };
+  }
   if (hash.startsWith('#/event/')) {
     const id = hash.slice('#/event/'.length);
     const found = findEventById(id);
@@ -106,7 +125,15 @@ export default function App() {
   const [agencyStep, setAgencyStep] = useState<AgencyOnboardingStep>(initial.agencyStep);
   const [signInStep, setSignInStep] = useState<SignInStep>(initial.signInStep);
   const [previousPage, setPreviousPage] = useState<
-    'home' | 'explore' | 'event-details' | 'about' | 'cookie-policy'
+    | 'home'
+    | 'explore'
+    | 'event-details'
+    | 'about'
+    | 'cookie-policy'
+    | 'terms'
+    | 'privacy'
+    | 'security'
+    | 'contact'
   >('home');
   const [activeEvent, setActiveEvent] = useState<EventItem | null>(initial.event);
   const [activeDetailsVariant, setActiveDetailsVariant] = useState<EventDetailsVariantId>(() =>
@@ -173,6 +200,10 @@ export default function App() {
   const navigateToCookiePolicy = () => {
     if (
       page !== 'cookie-policy' &&
+      page !== 'terms' &&
+      page !== 'privacy' &&
+      page !== 'security' &&
+      page !== 'contact' &&
       page !== 'get-started' &&
       page !== 'agency-onboarding' &&
       page !== 'sign-in'
@@ -251,6 +282,15 @@ export default function App() {
       navigateToExplore();
     } else if (previousPage === 'about') {
       navigateToAbout();
+    } else if (
+      previousPage === 'terms' ||
+      previousPage === 'privacy' ||
+      previousPage === 'security' ||
+      previousPage === 'contact'
+    ) {
+      window.location.hash = `#/${previousPage}`;
+      setPage(previousPage);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (previousPage === 'event-details' && activeEvent) {
       window.location.hash = `#/event/${activeEvent.id}`;
       setPage('event-details');
@@ -286,6 +326,23 @@ export default function App() {
           onBack={handleBackFromGetStarted}
           onSignIn={() => navigateToSignIn('email')}
           onContinue={handleSelectAccountTypeContinue}
+        />
+      ) : page === 'contact' ? (
+        <ContactSupportPage
+          onNavigateHome={navigateToHome}
+          onNavigateExplore={navigateToExplore}
+          onNavigateAbout={navigateToAbout}
+          onOpenCreateModal={navigateToGetStarted}
+          onOpenSignInModal={() => navigateToSignIn('email')}
+        />
+      ) : page === 'terms' || page === 'privacy' || page === 'security' ? (
+        <LegalDocumentPage
+          document={LEGAL_DOCUMENTS[page]}
+          onNavigateHome={navigateToHome}
+          onNavigateExplore={navigateToExplore}
+          onNavigateAbout={navigateToAbout}
+          onOpenCreateModal={navigateToGetStarted}
+          onOpenSignInModal={() => navigateToSignIn('email')}
         />
       ) : page === 'cookie-policy' ? (
         <CookiePolicyPage

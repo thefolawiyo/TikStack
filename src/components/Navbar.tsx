@@ -284,7 +284,7 @@ export function Navbar({
                     FAQs
                   </button>
                   <a
-                    href="#footer"
+                    href="#/contact"
                     onClick={() => setHelpOpen(false)}
                     className="block rounded-lg px-3 py-2 text-left text-[13px] text-[#2e2e2e] hover:bg-[#f4f3f3]"
                   >
@@ -462,6 +462,14 @@ export function Navbar({
               >
                 <span>Help Center &amp; FAQs</span>
               </button>
+              <a
+                href="#/contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className={mobileLinkClass(false)}
+              >
+                <span>Contact Support</span>
+                <span aria-hidden="true" className="text-xs opacity-60">→</span>
+              </a>
             </nav>
 
             <div

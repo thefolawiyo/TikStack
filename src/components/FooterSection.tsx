@@ -3,12 +3,12 @@ import { useEffect, useRef, useState } from 'react';
 const FOOTER_LINKS = [
   { label: 'Pricing', href: '#producers' },
   { label: 'About', href: '#built-in-naija' },
-  { label: 'Contact', href: '#footer' },
+  { label: 'Contact', href: '#/contact' },
   { label: 'Help Center', href: '#faqs', hasChevron: true },
-  { label: 'Privacy', href: '#footer' },
-  { label: 'Terms', href: '#footer' },
+  { label: 'Privacy', href: '#/privacy' },
+  { label: 'Terms', href: '#/terms' },
   { label: 'Refunds', href: '#faqs' },
-  { label: 'Security', href: '#built-in-naija' },
+  { label: 'Security', href: '#/security' },
 ];
 
 interface FooterSectionProps {

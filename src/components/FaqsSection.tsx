@@ -25,7 +25,7 @@ export function FaqsSection() {
           <p className="text-[16px] leading-[24px] text-[#807e7e]">
             Still have questions? Contact our{' '}
             <a
-              href="mailto:support@tikstack.events"
+              href="#/contact"
               className="font-medium text-[#ff5200] transition-opacity hover:underline"
             >
               Support team
