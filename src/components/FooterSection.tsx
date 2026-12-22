@@ -38,7 +38,6 @@ const FOOTER_COLUMNS: FooterColumn[] = [
       { label: 'About', href: '#/about', isAbout: true },
       { label: 'FAQs', href: '#faqs' },
       { label: 'Contact Support', href: '#/contact' },
-      { label: 'Find my ticket', href: '#/contact' },
     ],
   },
   {
@@ -170,6 +169,52 @@ function FooterWaveCanvas() {
   );
 }
 
+const WATERMARK_LETTERS = ['T', 'i', 'k', 'S', 't', 'a', 'c', 'k'] as const;
+
+interface LetterSpring {
+  tx: number;
+  ty: number;
+  tz: number;
+  rx: number;
+  ry: number;
+  rz: number;
+  vx: number;
+  vy: number;
+  vz: number;
+  vrx: number;
+  vry: number;
+  vrz: number;
+  targetTx: number;
+  targetTy: number;
+  targetTz: number;
+  targetRx: number;
+  targetRy: number;
+  targetRz: number;
+}
+
+function createInitialSprings(): LetterSpring[] {
+  return WATERMARK_LETTERS.map(() => ({
+    tx: 0,
+    ty: 0,
+    tz: 0,
+    rx: 0,
+    ry: 0,
+    rz: 0,
+    vx: 0,
+    vy: 0,
+    vz: 0,
+    vrx: 0,
+    vry: 0,
+    vrz: 0,
+    targetTx: 0,
+    targetTy: 0,
+    targetTz: 0,
+    targetRx: 0,
+    targetRy: 0,
+    targetRz: 0,
+  }));
+}
+
 interface FooterSectionProps {
   onNavigateAbout?: () => void;
 }
@@ -180,6 +225,139 @@ export function FooterSection({ onNavigateAbout }: FooterSectionProps = {}) {
   const [inView, setInView] = useState(false);
 
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const watermarkAreaRef = useRef<HTMLDivElement>(null);
+  const letterRefs = useRef<Array<HTMLSpanElement | null>>([]);
+  const springsRef = useRef<LetterSpring[]>(createInitialSprings());
+  const rafRef = useRef<number>(0);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) {
+        window.cancelAnimationFrame(rafRef.current);
+      }
+    };
+  }, []);
+
+  const runFoldSpring = () => {
+    const springs = springsRef.current;
+    const stiffness = 0.095;
+    const damping = 0.74;
+    let allSettled = true;
+
+    for (let i = 0; i < springs.length; i += 1) {
+      const s = springs[i];
+
+      s.vx = (s.vx + (s.targetTx - s.tx) * stiffness) * damping;
+      s.vy = (s.vy + (s.targetTy - s.ty) * stiffness) * damping;
+      s.vz = (s.vz + (s.targetTz - s.tz) * stiffness) * damping;
+      s.vrx = (s.vrx + (s.targetRx - s.rx) * stiffness) * damping;
+      s.vry = (s.vry + (s.targetRy - s.ry) * stiffness) * damping;
+      s.vrz = (s.vrz + (s.targetRz - s.rz) * stiffness) * damping;
+
+      s.tx += s.vx;
+      s.ty += s.vy;
+      s.tz += s.vz;
+      s.rx += s.vrx;
+      s.ry += s.vry;
+      s.rz += s.vrz;
+
+      const el = letterRefs.current[i];
+      if (el) {
+        el.style.transform = `translate3d(${s.tx.toFixed(2)}px, ${s.ty.toFixed(2)}px, ${s.tz.toFixed(2)}px) rotateX(${s.rx.toFixed(2)}deg) rotateY(${s.ry.toFixed(2)}deg) rotateZ(${s.rz.toFixed(2)}deg)`;
+      }
+
+      const settled =
+        Math.abs(s.targetTx - s.tx) < 0.02 &&
+        Math.abs(s.targetTy - s.ty) < 0.02 &&
+        Math.abs(s.targetTz - s.tz) < 0.02 &&
+        Math.abs(s.targetRx - s.rx) < 0.02 &&
+        Math.abs(s.targetRy - s.ry) < 0.02 &&
+        Math.abs(s.targetRz - s.rz) < 0.02 &&
+        Math.abs(s.vx) < 0.02 &&
+        Math.abs(s.vy) < 0.02 &&
+        Math.abs(s.vry) < 0.02;
+
+      if (!settled) {
+        allSettled = false;
+      } else if (
+        el &&
+        s.targetTx === 0 &&
+        s.targetTy === 0 &&
+        s.targetRx === 0 &&
+        s.targetRy === 0
+      ) {
+        el.style.transform = '';
+      }
+    }
+
+    if (allSettled) {
+      rafRef.current = 0;
+      return;
+    }
+
+    rafRef.current = window.requestAnimationFrame(runFoldSpring);
+  };
+
+  const startFoldLoop = () => {
+    if (!rafRef.current) {
+      rafRef.current = window.requestAnimationFrame(runFoldSpring);
+    }
+  };
+
+  const handleWatermarkMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const prefersReducedMotion =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const area = watermarkAreaRef.current;
+    if (!area) return;
+    const areaRect = area.getBoundingClientRect();
+    if (!areaRect.width || !areaRect.height) return;
+
+    const cursorNx = Math.max(-1, Math.min(1, ((e.clientX - areaRect.left) / areaRect.width) * 2 - 1));
+    const cursorNy = Math.max(-1, Math.min(1, ((e.clientY - areaRect.top) / areaRect.height) * 2 - 1));
+
+    const springs = springsRef.current;
+    for (let i = 0; i < springs.length; i += 1) {
+      const el = letterRefs.current[i];
+      const letterCenterNx =
+        el && areaRect.width
+          ? ((el.getBoundingClientRect().left + el.getBoundingClientRect().width / 2 - areaRect.left) /
+              areaRect.width) *
+              2 -
+            1
+          : (i / (springs.length - 1)) * 2 - 1;
+
+      // Signed distance from cursor to this letter (-2..2)
+      const dx = letterCenterNx - cursorNx;
+      // Smooth bell-curve falloff so letters near the cursor fold sharply like a 3D ribbon crease
+      const influence = Math.exp(-(dx * dx) / 0.28);
+      const foldSign = dx >= 0 ? 1 : -1;
+
+      springs[i].targetRy = -dx * 42 * influence + cursorNx * 10;
+      springs[i].targetRx = -cursorNy * (18 + 20 * influence);
+      springs[i].targetRz = foldSign * Math.min(Math.abs(dx), 0.7) * 8 * influence;
+      springs[i].targetTx = cursorNx * 16 - dx * 12 * influence;
+      springs[i].targetTy = cursorNy * 14 - influence * 14;
+      springs[i].targetTz = (influence * 65) - Math.abs(dx) * 18;
+    }
+
+    startFoldLoop();
+  };
+
+  const handleWatermarkMouseLeave = () => {
+    const springs = springsRef.current;
+    for (let i = 0; i < springs.length; i += 1) {
+      springs[i].targetTx = 0;
+      springs[i].targetTy = 0;
+      springs[i].targetTz = 0;
+      springs[i].targetRx = 0;
+      springs[i].targetRy = 0;
+      springs[i].targetRz = 0;
+    }
+    startFoldLoop();
+  };
 
   useEffect(() => {
     const el = wrapperRef.current;
@@ -227,11 +405,11 @@ export function FooterSection({ onNavigateAbout }: FooterSectionProps = {}) {
     <div ref={wrapperRef} className="relative z-20 -mt-8 bg-[#141414]">
       <footer
         id="footer"
-        className="relative min-h-[768px] overflow-hidden bg-[#141414] text-white"
+        className="relative flex min-h-[760px] flex-col justify-between overflow-hidden bg-[#141414] text-white sm:min-h-[880px] lg:min-h-[1066px]"
       >
         <FooterWaveCanvas />
 
-        <div className="relative z-10 mx-auto max-w-[1440px] px-6 pb-[260px] pt-[76px] sm:px-10 sm:pb-[290px] lg:px-[96px] lg:pb-[320px]">
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pt-[76px] sm:px-10 lg:px-[96px]">
           {/* Top 5-Column Grid (Figma 526:8389) */}
           <div
             className={`grid grid-cols-1 gap-10 transition-all duration-700 ease-out sm:grid-cols-2 lg:grid-cols-[295px_repeat(4,minmax(0,1fr))] lg:gap-[36px] ${
@@ -370,6 +548,36 @@ export function FooterSection({ onNavigateAbout }: FooterSectionProps = {}) {
                 <span>Back to top ↑</span>
               </button>
             </div>
+          </div>
+        </div>
+
+        {/* Giant Gradient "TikStack" Watermark with Interactive 3D Per-Letter Fold (Figma 532:9090) */}
+        <div
+          ref={watermarkAreaRef}
+          onMouseMove={handleWatermarkMouseMove}
+          onMouseLeave={handleWatermarkMouseLeave}
+          aria-hidden="true"
+          className={`relative z-10 mx-auto mt-10 w-full max-w-[1440px] cursor-default select-none overflow-hidden pb-[140px] pt-6 transition-all duration-700 ease-out sm:mt-14 sm:pb-[190px] lg:mt-[56px] lg:pb-[230px] ${
+            inView ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
+          }`}
+          style={{ transitionDelay: '240ms', perspective: '950px' }}
+        >
+          <div
+            className="flex w-full items-center justify-center whitespace-nowrap font-display text-[clamp(4.4rem,22.8vw,22.5rem)] font-bold leading-[0.88] tracking-[-0.037em]"
+            style={{ transformStyle: 'preserve-3d' }}
+          >
+            {WATERMARK_LETTERS.map((char, idx) => (
+              <span
+                key={`${char}-${idx}`}
+                ref={(el) => {
+                  letterRefs.current[idx] = el;
+                }}
+                className="inline-block bg-gradient-to-b from-[#f3f3f3]/[0.03] from-[24.63%] to-white/25 to-[115.44%] bg-clip-text text-transparent will-change-transform"
+                style={{ transformOrigin: '50% 60%' }}
+              >
+                {char}
+              </span>
+            ))}
           </div>
         </div>
       </footer>
