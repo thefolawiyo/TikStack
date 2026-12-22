@@ -95,16 +95,24 @@ export function CompanyOnboardingFlow({
     );
   }
 
+  const isSuccessSheetOpen = step === 'submitted' || step === 'account-created';
+
   return (
     <>
-      <VerifyCompanyStep
-        data={data}
-        onChange={patchData}
-        onBack={() => onNavigateStep('verify-email')}
-        onSubmit={() => onNavigateStep('submitted')}
-        onSkip={() => onNavigateStep('account-created')}
-      />
-      {(step === 'submitted' || step === 'account-created') && (
+      <div
+        className={`origin-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isSuccessSheetOpen ? 'scale-[0.985]' : 'scale-100'
+        }`}
+      >
+        <VerifyCompanyStep
+          data={data}
+          onChange={patchData}
+          onBack={() => onNavigateStep('verify-email')}
+          onSubmit={() => onNavigateStep('submitted')}
+          onSkip={() => onNavigateStep('account-created')}
+        />
+      </div>
+      {isSuccessSheetOpen && (
         <VerificationSubmittedModal
           variant={step}
           businessName={data.businessName.trim() || undefined}

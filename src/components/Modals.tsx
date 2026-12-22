@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { EventItem } from '../data/jamboData';
+import { SuccessSheetModal } from './SuccessSheetModal';
 
 interface TicketModalProps {
   event: EventItem | null;
@@ -19,6 +20,24 @@ export function TicketModal({ event, onClose }: TicketModalProps) {
     e.preventDefault();
     setBooked(true);
   };
+
+  if (booked) {
+    return (
+      <SuccessSheetModal
+        titleId="ticket-confirmed-title"
+        title="Tickets confirmed! 🎉"
+        body={
+          <>
+            {qty} ticket{qty > 1 ? 's' : ''} for{' '}
+            <strong className="font-semibold text-[#2e2e2e]">{event.title}</strong> sent to{' '}
+            <strong className="font-semibold text-[#2e2e2e]">{email}</strong>.
+          </>
+        }
+        ctaLabel="Done"
+        onCtaClick={onClose}
+      />
+    );
+  }
 
   return (
     <div
@@ -45,28 +64,7 @@ export function TicketModal({ event, onClose }: TicketModalProps) {
         </div>
 
         <div className="p-6">
-          {booked ? (
-            <div className="py-4 text-center">
-              <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-[#e6faf6] text-[22px] text-[#16a571]">
-                ✓
-              </span>
-              <h3 className="mt-4 font-display text-[24px] font-bold leading-[30px] tracking-[-0.02em] text-[#2e2e2e]">
-                Tickets confirmed!
-              </h3>
-              <p className="mt-2 text-[14px] leading-[20px] text-[#807e7e]">
-                {qty} ticket{qty > 1 ? 's' : ''} for <strong className="text-[#2e2e2e]">{event.title}</strong> sent to{' '}
-                <strong className="text-[#2e2e2e]">{email}</strong>.
-              </p>
-              <button
-                type="button"
-                onClick={onClose}
-                className="btn-jambo-primary mt-6 flex h-[46px] w-full cursor-pointer items-center justify-center rounded-[15px] text-[14px] font-semibold text-white"
-              >
-                <span>Done</span>
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={handleBook}>
+          <form onSubmit={handleBook}>
               <h3 className="font-display text-[20px] font-bold leading-[28px] tracking-[-0.02em] text-[#2e2e2e]">
                 {event.title}
               </h3>
@@ -127,7 +125,6 @@ export function TicketModal({ event, onClose }: TicketModalProps) {
                 </span>
               </button>
             </form>
-          )}
         </div>
       </div>
     </div>
@@ -145,6 +142,22 @@ export function ActionModal({ mode, onClose }: ActionModalProps) {
   if (!mode) return null;
 
   const isCreate = mode === 'create';
+
+  if (submitted) {
+    return (
+      <SuccessSheetModal
+        titleId="action-success-title"
+        title={isCreate ? 'Draft created!' : 'Check your inbox'}
+        body={
+          isCreate
+            ? 'Your event workspace is ready to customize.'
+            : 'We sent a magic sign-in link to your email.'
+        }
+        ctaLabel="Continue"
+        onCtaClick={onClose}
+      />
+    );
+  }
 
   return (
     <div
@@ -179,60 +192,40 @@ export function ActionModal({ mode, onClose }: ActionModalProps) {
           </button>
         </div>
 
-        {submitted ? (
-          <div className="py-6 text-center">
-            <p className="font-display text-[22px] font-bold tracking-[-0.02em] text-[#2e2e2e]">
-              {isCreate ? 'Draft created!' : 'Check your inbox'}
-            </p>
-            <p className="mt-2 text-[14px] text-[#807e7e]">
-              {isCreate
-                ? 'Your event workspace is ready to customize.'
-                : 'We sent a magic sign-in link to your email.'}
-            </p>
-            <button
-              type="button"
-              onClick={onClose}
-              className="btn-jambo-primary mt-6 flex h-[46px] w-full cursor-pointer items-center justify-center rounded-[15px] text-[14px] font-semibold text-white"
-            >
-              Continue
-            </button>
-          </div>
-        ) : (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setSubmitted(true);
-            }}
-            className="mt-5 flex flex-col gap-4"
-          >
-            {isCreate && (
-              <div>
-                <label className="block text-[12px] font-medium text-[#2e2e2e]">Event name</label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Lagos Alté Night Live"
-                  className="mt-1.5 w-full rounded-xl border border-[#d4d2d2] px-3.5 py-2.5 text-[14px] focus:border-[#ff5200] focus:outline-none"
-                />
-              </div>
-            )}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setSubmitted(true);
+          }}
+          className="mt-5 flex flex-col gap-4"
+        >
+          {isCreate && (
             <div>
-              <label className="block text-[12px] font-medium text-[#2e2e2e]">Email address</label>
+              <label className="block text-[12px] font-medium text-[#2e2e2e]">Event name</label>
               <input
-                type="email"
+                type="text"
                 required
-                placeholder="you@tixstack.events"
+                placeholder="e.g. Lagos Alté Night Live"
                 className="mt-1.5 w-full rounded-xl border border-[#d4d2d2] px-3.5 py-2.5 text-[14px] focus:border-[#ff5200] focus:outline-none"
               />
             </div>
-            <button
-              type="submit"
-              className="btn-jambo-primary mt-2 flex h-[46px] w-full cursor-pointer items-center justify-center rounded-[15px] text-[14px] font-semibold text-white"
-            >
-              {isCreate ? 'Start for free' : 'Continue with Email'}
-            </button>
-          </form>
-        )}
+          )}
+          <div>
+            <label className="block text-[12px] font-medium text-[#2e2e2e]">Email address</label>
+            <input
+              type="email"
+              required
+              placeholder="you@tixstack.events"
+              className="mt-1.5 w-full rounded-xl border border-[#d4d2d2] px-3.5 py-2.5 text-[14px] focus:border-[#ff5200] focus:outline-none"
+            />
+          </div>
+          <button
+            type="submit"
+            className="btn-jambo-primary mt-2 flex h-[46px] w-full cursor-pointer items-center justify-center rounded-[15px] text-[14px] font-semibold text-white"
+          >
+            <span>{isCreate ? 'Start for free' : 'Continue with Email'}</span>
+          </button>
+        </form>
       </div>
     </div>
   );
